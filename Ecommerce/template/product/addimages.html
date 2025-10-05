@@ -1,0 +1,119 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)"><img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid"></a>
+                            </div>
+                            <div class="order-name">
+                                <h4>Andrew louise</h4>
+                                <span>Joined april 06, 2021</span>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href=""><span>Orders</span> <span class="pro-count">5</span></a></li>
+                                <li class="profile-li"><a href="">Profile</a></li>
+                                <li class="profile-li"><a href="{% url 'add_product' %}">Add Product</a></li>
+                                <li class="profile-li"><a href="{% url 'view_product_seller' %}">View Products</a></li>
+                                <li class="profile-li"><a href="{% url 'wishlist_display' %}"><span>Wishlist</span> <span class="pro-count">3</span></a></li>
+                                <li class="profile-li"><a href=""><span>My tickets</span> <span class="pro-count">4</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!---->
+                    <div class="profile-wishlist">
+
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="pro-add-title">
+                                <h4>Add Images to Product {{product.product_id}}-{{product.product_name}}</h4>
+                            </div>
+
+                            <ul class="row add-label-input my-2">
+                                <li class="col-md-6 col-12">
+                                    <label>Product Image 2</label><br />
+                                    <input type="file" name="product_image2" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg2">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Product Image 3</label><br />
+                                    <input type="file" name="product_image3" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg3">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input my-2">
+                                <li class="col-md-6 col-12">
+                                    <label>Product Image 4</label><br />
+                                    <input type="file" name="product_image4" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg4">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Product Image 5</label><br />
+                                    <input type="file" name="product_image5" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg5">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input my-2">
+                                <li class="col-md-6 col-12">
+                                    <label>Product Image 6</label><br />
+                                    <input type="file" name="product_image6" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg6">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Product Image 7</label><br />
+                                    <input type="file" name="product_image7" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg7">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input my-2">
+                                <li class="col-12">
+                                    <label>Product Image 8</label><br />
+                                    <input type="file" name="product_image8" class="form_control" accept="image/*" /><br />
+                                    <input type="checkbox" id="agree" name="rmbg8">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+
+                            </ul>
+
+                            <ul class="pro-submit my-2">
+                                <li>
+                                    <input type="submit" class="btn btn-style1" value="Add Images" />
+                                </li>
+
+
+                            </ul>
+                        </form>
+                    </div>
+                    <!---->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

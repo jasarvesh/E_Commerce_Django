@@ -1,0 +1,103 @@
+{% load static %}
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i,900&display=swap" rel="stylesheet">
+
+<!-- Local CSS Files -->
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/font-awesome.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/vendors/icofont.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/vendors/themify.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/vendors/flag-icon.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/vendors/feather-icon.css' %}">
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/vendors/bootstrap.css' %}">
+
+<!-- Main App CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/style.css' %}">
+<link id="color" rel="stylesheet" href="{% static 'Admin/css/color-1.css' %}" media="screen">
+
+<!-- Responsive CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'Admin/css/responsive.css' %}">
+<style>
+    .login-card{
+        background-color: darkgrey;
+    }
+</style>
+
+
+<div class="container-fluid p-0">
+    <div class="row m-0">
+        <div class="col-12 p-0">
+            <div class="login-card login-dark" style="background-color: darkgray">
+                <div>
+                    
+                    <div class="login-main">
+                        <form method="POST" action="{% url 'login' %}" class="theme-form">
+                            {% csrf_token %}
+                            <h3>Sign in to your account</h3>
+                            <p>Please enter your credentials</p>
+
+                            {% if messages %}
+                            <div class="alert-messages">
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="form-group">
+                                <label class="col-form-label">Enter User ID</label>
+                                <input class="form-control" type="text" name="login_identifier" value="{{ request.POST.login_identifier }}" required placeholder="Enter Email or Phone">
+                                {% if errors.login_identifier %}
+                                <p class="error-message">{{ errors.login_identifier }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-form-label">Password</label>
+                                <div class="form-input position-relative">
+                                    <input class="form-control" type="password" name="password" required placeholder="*********">
+                                    <div class="show-hide"><span class="show"></span></div>
+                                </div>
+                                {% if errors.password %}
+                                <p class="error-message">{{ errors.password }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div style="text-align: right; margin-top: 5px;">
+                                <a href="{% url 'forgot_password' %}" style="font-size: 14px; color: #007bff;">Forgot Password?</a>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <div class="text-end mt-3">
+                                    <button class="btn btn-primary btn-block w-100" type="submit">Login</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'Admin/js/jquery.min.js' %}"></script>
+    <script src="{% static 'Admin/js/bootstrap/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Admin/js/icons/feather-icon/feather.min.js' %}"></script>
+    <script src="{% static 'Admin/js/icons/feather-icon/feather-icon.js' %}"></script>
+    <script src="{% static 'Admin/js/config.js' %}"></script>
+    <script src="{% static 'Admin/js/script.js' %}"></script>
+    <script src="{% static 'Admin/js/script.js' %}"></script>
+
+
+</div>
+
+<style>
+    .error-message {
+        color: red;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+</style>

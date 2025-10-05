@@ -1,0 +1,35 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('',views.index,name='index'),
+    path('add_product/',views.addproduct,name='add_product'),
+    path('size_price_product/<str:iddata>',views.size_price_entry_form,name='size_price_product'),
+    path('edit_product/<str:iddata>',views.edit_product,name='edit_product'),
+    path('edit_product_price_stock/<str:iddata>',views.size_price_entry_update,name='edit_size_price_product'),
+    path('add_image_product/<str:iddata>',views.add_images,name='add_image_product'),
+    path('product_detail/<str:iddata>',views.product_detail,name='product_detail'),
+    path('product_detail/<str:iddata>/<str:size>',views.product_detail_size,name='product_detail_size'),
+    path('wishlistentry/<str:prod_id>/<int:size_id>',views.product_wishlist_entry,name='wishlistentry'),
+    path('wishlist/',views.product_wishlist_display,name = 'wishlist_display'),
+    path('view_cart/',views.view_cart,name = 'cart_display'),
+    path('buy_cart/<str:iddata>',views.buy_product ,name = 'buy_cart'),
+    path('buy_now/<str:prod_id>/<int:size_id>/<str:colour>/<str:quantity>',views.buy_single_product ,name = 'buy_product'),
+    path('order_details/<int:iddata>',views.order_details ,name = 'order_details'),
+    path('cancel_order/<int:iddata>',views.cancel_order ,name = 'cancel_order'),
+    path('return_order/<int:iddata>',views.return_order ,name = 'return_order'),
+    path('order_history/',views.order_history ,name = 'order_history'),
+    path('order_record_seller/',views.order_history_seller ,name = 'order_history_seller'),
+    path('remove_cart/<int:iddata>',views.remove_cart_item,name = 'remove_cart_item'),
+    path('add_to_cart/<str:prod_id>/<int:size_id>/<str:colour>/<str:quantity>',views.add_to_cart,name = 'add_to_cart'),
+    path('view_product_seller/',views.viewproduct_seller,name='view_product_seller'),
+    path('success/',views.success_payment,name="success"),
+    path('add_address/',views.add_address,name='add_address'),
+    path('new_size/<str:iddata>',views.new_size,name='new_size'),
+    path('search/<str:keyword>',views.search_product,name='search_product'),
+    path('product-description/<str:iddata>/', views.product_description_view, name='product_description'),
+    path('customisable_product_form_1/<str:iddata>/', views.definition_for_customisable, name='customisable_product_form_1'),
+    path('customisable_product_form_2/<str:iddata>/', views.definition_for_customisable_2, name='customisable_product_form_2'),
+    path('view_customisation/<str:iddata>/', views.view_customization, name='view_customisation'),
+
+]

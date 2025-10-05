@@ -1,0 +1,121 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Add Product Category</h2>
+<br>
+
+<!-- Django Messages -->
+{% if messages %}
+  {% for message in messages %}
+<div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<!-- Alert Box for JS validation -->
+<div id="alert-box" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+<!-- Question Form -->
+<form id="question-form" method="post" onsubmit="return validateForm()">
+    {% csrf_token %}
+
+    {% if question %}
+    <input type="hidden" name="editing_id" value="{{ question.id }}">
+    {% endif %}
+
+    <div class="col-xl-12" style="height: auto;">
+        <div class="card height-equal">
+            <div class="card-header pb-0">
+                <h4 style="margin-bottom:20px">Product Category</h4>
+            </div>
+            <div class="card-body custom-input">
+                <div class="row g-3">
+                    <!-- Question Type -->
+                  
+
+                    <!-- Question -->
+                    <div class="col-md-12" style="margin-bottom:20px">
+                        <label class="form-label" for="category">Category name</label>
+                        <input type="text" class="form-control"
+                                  id="category"
+                                  name="category"
+                               value="{{ question.category_name|default:'' }}"
+                                  required>
+                    </div>
+
+                    <!-- Answer -->
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="submit-form" style="margin-top:0;padding-top:0">
+        <div class="submit" style="text-align:right; margin-right: 100px">
+            <button class="btn btn-primary" type="submit">Submit Form</button>
+        </div>
+    </div>
+</form>
+
+<!-- Display Existing Questions -->
+<h4 style="margin-top:20px;">Existing category</h4>
+<table class="table table-bordered" style="margin-top: 20px;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Category name</th>
+           
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for q in category %}
+        <tr>
+            <td>{{ q.id }}</td>
+            <td>{{ q.category_name }}</td>
+          
+            <td>
+                <!-- Edit Button -->
+                <a href="?edit={{ q.id }}" class="btn btn-warning btn-sm">Edit</a>
+
+                <!-- Delete Button -->
+                <form method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="delete" value="{{ q.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm "
+                            onclick="return confirm('Are you sure you want to delete this category?')">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No category found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- JS Validation -->
+<script>
+    function validateForm() {
+        let alertBox = document.getElementById('alert-box');
+        alertBox.style.display = 'none';
+        alertBox.innerHTML = '';
+
+        let category = document.getElementById('category').value.trim();
+        
+
+       
+
+        if (!category) {
+            alertBox.style.display = 'block';
+            alertBox.innerHTML = 'Please enter a category.';
+            return false;
+        }
+
+       
+        return true;
+    }
+</script>
+
+{% endblock %}

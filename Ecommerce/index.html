@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Page 1 - Create Popups</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+        }
+
+        .image-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 20px;
+        }
+
+            .image-wrapper img {
+                max-width: 100%;
+                display: block;
+                cursor: crosshair;
+            }
+
+        .popup {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #000;
+            resize: both;
+            overflow: auto;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            cursor: move;
+            box-sizing: border-box;
+        }
+
+            .popup .close-btn {
+                position: absolute;
+                top: -10px;
+                right: -10px;
+                background: red;
+                color: white;
+                font-size: 12px;
+                border: none;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                cursor: pointer;
+            }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Page 1: Click on any image to create popups (max 2 per image)</h2>
+
+    <div class="image-wrapper" id="wrapper1">
+        <img id="img1" src="./image.jpg" alt="Image 1">
+    </div>
+
+    <div class="image-wrapper" id="wrapper2">
+        <img id="img2" src="./image.jpg" alt="Image 2">
+    </div>
+
+    <button onclick="goToNextPage()">Go to Page 2</button>
+
+    <script>
+        function createPopupHandler(imgId, wrapperId, storageKey) {
+            const wrapper = document.getElementById(wrapperId);
+
+            wrapper.addEventListener('click', (event) => {
+                // Prevent clicking inside existing popup
+                if (event.target.closest('.popup')) return;
+
+                const popups = wrapper.querySelectorAll('.popup');
+                if (popups.length >= 2) {
+                    alert("Only 2 popups allowed per image.");
+                    return;
+                }
+
+                const rect = wrapper.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const popup = createPopup(x, y, wrapper, storageKey);
+                wrapper.appendChild(popup);
+                updateLocalStorage(wrapper, storageKey);
+            });
+        }
+
+        function createPopup(x, y, wrapper, storageKey) {
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+            popup.textContent = 'Drag or resize me!';
+
+            const closeBtn = document.createElement('button');
+            closeBtn.textContent = '×';
+            closeBtn.className = 'close-btn';
+            closeBtn.onclick = (e) => {
+                e.stopPropagation();
+                popup.remove();
+                updateLocalStorage(wrapper, storageKey);
+            };
+
+            popup.appendChild(closeBtn);
+            makeDraggable(popup, wrapper);
+            observePopup(popup, wrapper, storageKey);
+            return popup;
+        }
+
+        function observePopup(popup, wrapper, storageKey) {
+            const observer = new ResizeObserver(() => updateLocalStorage(wrapper, storageKey));
+            observer.observe(popup);
+
+            const interval = setInterval(() => {
+                if (!document.body.contains(popup)) {
+                    clearInterval(interval);
+                } else {
+                    updateLocalStorage(wrapper, storageKey);
+                }
+            }, 300);
+        }
+
+        function updateLocalStorage(wrapper, storageKey) {
+            const wrapperRect = wrapper.getBoundingClientRect();
+            const popups = wrapper.querySelectorAll('.popup');
+
+            const data = Array.from(popups).map(p => {
+                const rect = p.getBoundingClientRect();
+                return {
+                    left: rect.left - wrapperRect.left,
+                    top: rect.top - wrapperRect.top,
+                    width: rect.width,
+                    height: rect.height
+                };
+            });
+
+            localStorage.setItem(storageKey, JSON.stringify(data));
+        }
+
+        function makeDraggable(el, wrapper) {
+            let isDragging = false, offsetX = 0, offsetY = 0;
+
+            el.addEventListener('mousedown', (e) => {
+                if (e.target.classList.contains('close-btn')) return;
+                isDragging = true;
+                offsetX = e.clientX - el.getBoundingClientRect().left;
+                offsetY = e.clientY - el.getBoundingClientRect().top;
+                el.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const rect = wrapper.getBoundingClientRect();
+                el.style.left = `${e.clientX - offsetX - rect.left}px`;
+                el.style.top = `${e.clientY - offsetY - rect.top}px`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                el.style.cursor = 'move';
+            });
+        }
+
+        function goToNextPage() {
+            window.location.href = "page2.html";
+        }
+
+        // Setup for both images
+        createPopupHandler('img1', 'wrapper1', 'popupData_img1');
+        createPopupHandler('img2', 'wrapper2', 'popupData_img2');
+    </script>
+</body>
+</html>

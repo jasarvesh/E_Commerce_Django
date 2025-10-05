@@ -1,0 +1,88 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+    <!-- breadcrumb start -->
+    <section class="about-breadcrumb">
+        <div class="about-back section-tb-padding" style="background-image: url({% static '/image/clothing/cloth4.jpg' %})">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <div class="about-l">
+                            <ul class="about-link">
+                                <li class="go-home"><span>Home</span></li>
+                                <li class="about-p"><span>Wishlist</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- breadcrumb end -->
+    <!-- wishlist start -->
+    <section class="wishlist-page section-tb-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="wishlist-area">
+                        <div class="wishlist-details">
+                            <div class="wishlist-item">
+                                <span class="wishlist-head">My wishlist:</span>
+                                <span class="wishlist-items">{{count}} item</span>
+                            </div>
+                          
+                        </div>
+                    </div>
+                    {% if product %}
+                    {% for entry in product %}
+                    <div class="wishlist-area">
+                        <div class="wishlist-details">
+                            <div class="wishlist-all-pro">
+                                <div class="wishlist-pro">
+                                    <div class="wishlist-pro-image">
+                                        <a href=""><img src="data:image/jpeg;base64,{{entry.product_image1}}" style="background-size: contain;width: 150px;height: 150px;border: 3px solid #ddd;border-radius: 10px;box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);padding: 5px;background-color: #fff;" class="img-fluid" alt="image"></a>
+                                    </div>
+                                    <div class="pro-details">
+                                        <h4><a href="">{{entry.product_name}}</a></h4>
+                                        <span class="all-size">Size: <span class="pro-size">{{entry.product_size}}</span></span>
+                                        <span class="wishlist-text">{{entry.product_category}}</span>
+                                    </div>
+                                </div>
+                                <div class="qty-item">
+     <a href="{% url 'product_detail' entry.product_id %}" class="add-wishlist">View Product</a>
+    
+ </div>
+                                {% if entry.product_discount_percentage > 0  %}
+                                <div class="all-pro-price">
+                                    <span class="new-price">{{entry.product_discount_price}} &#8377;</span>
+                                    <span class="old-price"><del>{{entry.product_price}} &#8377;</del></span>
+                                </div>
+                                {% else %}
+                                 <div class="all-pro-price">
+                                     <span class="new-price">{{entry.product_price}} &#8377;</span>
+                                    
+                                 </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <h2>No Products were added to wishlist</h2>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- wishlist end -->
+{% endblock %}

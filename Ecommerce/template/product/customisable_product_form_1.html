@@ -1,0 +1,168 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+
+<!-- add product -->
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)"><img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid"></a>
+                            </div>
+                            <div class="order-name">
+                                <h4>Andrew louise</h4>
+                                <span>Joined april 06, 2021</span>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href="{% url 'order_history_seller' %}"><span>Orders</span> <span class="pro-count">5</span></a></li>
+                                <li class="profile-li"><a href="">Profile</a></li>
+                                {% if edit %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}">Add Product</a></li>
+                                {% else %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}" class="active">Add Product</a></li>
+                                {% endif %}
+                                <li class="profile-li"><a href="{% url 'view_product_seller' %}">View Products</a></li>
+                                <li class="profile-li"><a href="{% url 'wishlist_display' %}"><span>Wishlist</span> <span class="pro-count">3</span></a></li>
+                                <li class="profile-li"><a href="{% url 'seller_ticketing' %}"><span>My tickets</span> <span class="pro-count">4</span></a></li>
+                                <li class="profile-li"><a href="{% url 'contact_ticket_list' %}"><span>User tickets</span> <span class="pro-count">4</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!---->
+                    <div class="profile-wishlist">
+
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="pro-add-title">
+                                <h4>Customisable Product Form 1</h4>
+                            </div>
+                            <ul class="row add-label-input mt-2">
+                                <li class="col-12">
+                                    <label>Product Image 1</label>
+                                    <input type="file" name="product_cust_image1" class="form_control" accept="image/*" required />
+                                </li>
+
+                            </ul>
+                            <ul class="row add-label-input my-2">
+
+                                <li class=" col-12">
+                                    <input type="checkbox" id="agree" name="agreermbg1">
+                                    <label for="agree">Remove Background of the Image 1</label>
+                                </li>
+
+                            </ul>
+
+                            <ul class="row add-label-input mt-2">
+                                <li class="col-12">
+                                    <label>Product Image 2</label>
+                                    <input type="file" name="product_cust_image2" class="form_control" accept="image/*"/>
+                                </li>
+
+                            </ul>
+                            <ul class="row add-label-input my-2">
+
+                                <li class=" col-12">
+                                    <input type="checkbox" id="agree2" name="agreermbg2">
+                                    <label for="agree">Remove Background of the Image 2</label>
+                                </li>
+
+                            </ul>
+                            <ul class="pro-submit my-2">
+                                <li>
+                                    <input type="submit" class="btn btn-style1" value="Proceed" />
+                                </li>
+                            </ul>
+                        </form>
+                    </div>
+                    <!---->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    function validateImageDimensions(fileInputId, expectedWidth, expectedHeight) {
+        return new Promise((resolve, reject) => {
+            const input = document.getElementById(fileInputId);
+            const file = input.files[0];
+            if (!file) {
+                resolve(true);
+                return;
+            }
+
+            const img = new Image();
+            const objectUrl = URL.createObjectURL(file);
+            img.onload = () => {
+                const isValid = img.width === expectedWidth && img.height === expectedHeight;
+                URL.revokeObjectURL(objectUrl);
+                isValid ? resolve(true) : reject(`${fileInputId} must be ${expectedWidth}x${expectedHeight}px`);
+            };
+            img.src = objectUrl;
+        });
+    }
+
+    function validateVideoDuration(fileInputId, maxDurationSeconds) {
+        return new Promise((resolve, reject) => {
+            const input = document.getElementById(fileInputId);
+            const file = input.files[0];
+            if (!file) {
+                resolve(true);
+                return;
+            }
+
+            const video = document.createElement('video');
+            video.preload = 'metadata';
+            video.onloadedmetadata = function () {
+                URL.revokeObjectURL(video.src);
+                video.duration > maxDurationSeconds
+                    ? reject(`Video must not exceed ${maxDurationSeconds / 60} minutes.`)
+                    : resolve(true);
+            };
+            video.onerror = () => reject("Invalid video file.");
+            video.src = URL.createObjectURL(file);
+        });
+    }
+
+    async function validateThumbnailsAndSubmit(event) {
+        event.preventDefault(); //STOP default form submission
+        try {
+            await validateImageDimensions("product_cust_image1",400,400);
+            await validateImageDimensions("product_cust_image2",400,400);
+
+            //Submit manually after all checks pass
+            event.target.submit();
+        } catch (err) {
+            alert(err);
+        }
+    }
+
+    // Attach validation to form on DOM load
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form.needs-validation");
+        if (form) {
+            form.addEventListener("submit", validateThumbnailsAndSubmit);
+        }
+    });
+</script>
+<!--end-->
+<!-- order history start -->
+<!-- order history end -->
+{% endblock %}

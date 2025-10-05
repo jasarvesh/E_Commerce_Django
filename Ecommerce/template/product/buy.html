@@ -1,0 +1,194 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+<!-- breadcrumb start -->
+<section class="about-breadcrumb">
+    <div class="about-back section-tb-padding" style="background-image: url({% static '/image/clothing/cloth4.jpg' %})">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="about-l">
+                        <ul class="about-link">
+                            <li class="go-home"><a href="">Home</a></li>
+                            <li class="about-p"><span>Your checkout</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb end -->
+<!-- checkout page start -->
+<section class="section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="checkout-area">
+                    <div class="billing-area">
+                        <form method="POST" action="">
+                            {% csrf_token %}
+                            <h2>Billing details</h2>
+                            <div class="billing-form">
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>Name</label>
+                                        {{form.receiver_name}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>Street address</label>
+                                        {{form.add_line1}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>Country</label>
+                                        {{form.country}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>State</label>
+                                        {{form.state}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>City</label>
+                                        {{form.city}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>Postcode</label>
+                                        {{form.pincode}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>Landmark</label>
+                                        {{form.landmark}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul input-2">
+                                    <li class="billing-li">
+                                        <label>Email address</label>
+                                        {{form.receiver_email}}
+                                    </li>
+                                    <li class="billing-li">
+                                        <label>Phone number</label>
+                                        {{form.receiver_number}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+                                        <label>Payment Mode</label>
+                                        {{form.payment_mode}}
+                                    </li>
+                                </ul>
+                                <ul class="billing-ul">
+                                    <li class="billing-li">
+
+                                        <input type="submit" class="btn-style1" value="Place Order" />
+                                    </li>
+                                </ul>
+
+
+
+                            </div>
+                        </form>
+                    </div>
+                    <div class="order-area">
+                        <div class="check-pro">
+                            <h2>In your cart ({{count}})</h2>
+                            <ul class="check-ul">
+                                <!---->
+                                {% for entry in product %}
+                                <li>
+                                    <div class="check-pro-img">
+                                        <a href=""><img src="data:image/jpeg;base64,{{entry.product_image1}}" class="img-fluid" alt="image"></a>
+                                    </div>
+                                    <div class="check-content">
+                                        <a href="">{{entry.product_name}}</a>
+                                        <span class="check-code-blod">Product code: <span>{{entry.product_id}}</span></span>
+                                        <span class="check-price">{{entry.product_final_price}} &#8377;</span>
+
+                                    </div>
+                                </li>
+                                {% endfor %}
+                                <!---->
+                            </ul>
+                        </div>
+                        <h2>Receiver address</h2>
+                        <ul class="order-history">
+                            {% for add in address %}
+                            <li class="order-details">
+                                <span>{{add.receiver_name}}: {{ add.add_line1 }}, {{ add.landmark }}, {{ add.city }}, {{ add.state }}, {{ add.pincode }}, {{ add.country }} - {{ add.receiver_number }} / {{ add.receiver_email }}</span>
+                                <button class="btn-style1" onclick="fill_address(this)"
+                                        data-name="{{ add.receiver_name }}"
+                                        data-line1="{{ add.add_line1 }}"
+                                        data-landmark="{{ add.landmark }}"
+                                        data-city="{{ add.city }}"
+                                        data-state="{{ add.state }}"
+                                        data-pincode="{{ add.pincode }}"
+                                        data-country="{{ add.country }}"
+                                        data-email="{{ add.receiver_email }}"
+                                        data-phone="{{ add.receiver_number }}">
+                                    Use
+                                </button>
+
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        <h2>Your order</h2>
+                        <ul class="order-history">
+
+                            <li class="order-details">
+                                <span>Product:</span>
+                                <span>Total</span>
+                            </li>
+                            {% for entry in product %}
+                            <li class="order-details">
+                                <span>{{entry.product_name}} :</span>
+                                <span>{{entry.product_final_price}} &#8377;</span>
+                            </li>
+                            {% endfor %}
+                            <li class="order-details">
+                                <span>Total:</span>
+                                <span>{{price.total_price}} &#8377;</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    function fill_address(button) {
+        document.querySelector('[name="receiver_name"]').value = button.dataset.name;
+        document.querySelector('[name="add_line1"]').value = button.dataset.line1;
+        document.querySelector('[name="landmark"]').value = button.dataset.landmark;
+        document.querySelector('[name="city"]').value = button.dataset.city;
+        document.querySelector('[name="state"]').value = button.dataset.state;
+        document.querySelector('[name="pincode"]').value = button.dataset.pincode;
+        document.querySelector('[name="country"]').value = button.dataset.country;
+        document.querySelector('[name="receiver_email"]').value = button.dataset.email;
+        document.querySelector('[name="receiver_number"]').value = button.dataset.phone;
+    }
+</script>
+
+<!-- checkout page end -->
+{% endblock %}

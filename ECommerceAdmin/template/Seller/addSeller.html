@@ -1,0 +1,200 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Add Seller</h2>
+<br>
+
+
+
+<!-- Alert Box for JS validation -->
+<div id="alert-box" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+<!-- Question Form -->
+<form id="seller-form" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+    {% csrf_token %}
+
+    <div class="col-xl-12">
+        <div class="card height-equal">
+            <div class="card-header pb-0">
+                <h4>Seller Registration</h4>
+            </div>
+            <div class="card-body custom-input">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="e_mail" class="form-control" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" name="ph_no" class="form-control" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Profile Picture</label>
+                        <input type="file" name="profile_pic" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Business Name</label>
+                        <input type="text" name="business_name" class="form-control" placeholder="Business Name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Business Type</label>
+                        <select name="business_type" class="form-control">
+                            <option value="Individual">Individual</option>
+                            <option value="Sole Proprietor">Sole Proprietor</option>
+                            <option value="Pvt Ltd">Pvt Ltd</option>
+                            <option value="LLP">LLP</option>
+                            <option value="Partnership">Partnership</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Sectors for Product</label>
+                        <select name="sectors" class="form-control">
+                            <option value="Technology">Technology</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Food & Beverages">Food & Beverages</option>
+                            <option value="Automobile">Automobile</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">GST Number</label>
+                        <input type="text" name="gst_no" class="form-control" placeholder="GST Number">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">PAN Number</label>
+                        <input type="text" name="pan_no" class="form-control" placeholder="PAN Number">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Business Registration Number</label>
+                        <input type="text" name="business_reg_no" class="form-control" placeholder="Business Registration Number">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Website Link</label>
+                        <input type="url" name="web_link" class="form-control" placeholder="Website Link">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Building Number</label>
+                        <input type="text" name="house_no" class="form-control" placeholder="Building Number" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Street Address</label>
+                        <input type="text" name="street_add" class="form-control" placeholder="Street Address" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">City</label>
+                        <input type="text" name="city" class="form-control" placeholder="City" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">State</label>
+                        <input type="text" name="state" class="form-control" placeholder="State" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Pincode</label>
+                        <input type="text" name="pincode" class="form-control" placeholder="Pincode" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Bank Account Holder Name</label>
+                        <input type="text" name="acc_holder_name" class="form-control" placeholder="Account Holder Name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Bank Name</label>
+                        <input type="text" name="bank_name" class="form-control" placeholder="Bank Name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Account Number</label>
+                        <input type="text" name="account_no" class="form-control" placeholder="Account Number" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">IFSC Code</label>
+                        <input type="text" name="ifsc_code" class="form-control" placeholder="IFSC Code" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">MICR Code</label>
+                        <input type="text" name="micr_code" class="form-control" placeholder="MICR Code" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">UPI ID (optional)</label>
+                        <input type="text" name="upi_id" class="form-control" placeholder="UPI ID">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">GST Certificate</label>
+                        <input type="file" name="gst_cert" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Business Registration Certificate</label>
+                        <input type="file" name="business_reg_cert" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Cancelled Cheque / Passbook</label>
+                        <input type="file" name="passbook" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Address Proof</label>
+                        <input type="file" name="add_proof" class="form-control">
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="terms_conditions" required>
+                            <label class="form-check-label">Agree to Terms & Conditions</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="privacy_policy" required>
+                            <label class="form-check-label">Agree to Privacy Policy</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="content_verification" required>
+                            <label class="form-check-label">I confirm that the above information is correct.</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="submit-form mt-3">
+        <div class="submit" style="text-align:right; margin-right: 100px">
+            <button class="btn btn-primary" type="submit">Register as Seller</button>
+        </div>
+    </div>
+</form>
+
+
+
+
+
+{% endblock %}

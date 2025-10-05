@@ -1,0 +1,238 @@
+/* General container setup */
+.body-container {
+    padding: 40px 0;
+    background-color: #f9f9f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Wrapper for entire page */
+#wrapper {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+}
+
+/* Page title */
+.tf-title {
+    font-size: 36px; /* Increased font size */
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 20px; /* Space above the title */
+}
+
+/* Form layout */
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.gap30 {
+    gap: 30px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+    /* Adding margin above label */
+    fieldset label {
+        font-weight: 600; /* Updated font weight for labels */
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 14px;
+        margin-top: 10px; /* Added space above the label */
+    }
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    width: 100%;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+
+/* Adding margin above text inputs and textarea */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    margin-top: 10px; /* Added space above the input fields */
+}
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #7E57C2; /* Updated border color */
+        outline: none;
+    }
+
+textarea {
+    resize: vertical;
+}
+
+/* Submit Button */
+.tf-button {
+    background-color: #F5AB1E; /* Button background color updated */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px; /* Added space above the button */
+}
+
+   
+
+    .tf-button i {
+        margin-left: 10px;
+    }
+
+/* Form feedback */
+.success-message,
+.error-message {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.success-message {
+    color: green;
+}
+
+.error-message {
+    color: red;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .flex {
+        flex-direction: column;
+    }
+
+    .tf-button {
+        width: 100%;
+    }
+}
+
+/* Miscellaneous styling */
+h2.tf-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.meeting-form fieldset {
+    border: none;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.meeting-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    margin-top: 10px; /* Added space above the label */
+}
+
+.meeting-form input[type="text"],
+.meeting-form select,
+.meeting-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+    .meeting-form input[type="text"]:focus,
+    .meeting-form select:focus,
+    .meeting-form textarea:focus {
+        border-color: #7E57C2;
+        outline: none;
+    }
+
+.meeting-form textarea {
+    resize: vertical;
+}
+
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap30 {
+    gap: 30px;
+}
+
+/* Upload Field */
+.uploadfile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+    .uploadfile:hover {
+        border-color: #7E57C2;
+    }
+
+    .uploadfile img {
+        width: 50px;
+        margin-bottom: 10px;
+    }
+
+    .uploadfile h5 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .uploadfile p {
+        font-size: 13px;
+        margin: 5px 0;
+        color: #777;
+    }
+
+    .uploadfile .filename {
+        font-size: 12px;
+        color: #aaa;
+    }
+
+    .uploadfile input[type="file"] {
+        display: none;
+    }

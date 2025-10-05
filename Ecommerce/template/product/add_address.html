@@ -1,0 +1,103 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+        
+        <!-- breadcrumb start -->
+        <section class="about-breadcrumb">
+            <div class="about-back section-tb-padding" style="background-image: url(image/clothing/cloth4.jpg)">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <div class="about-l">
+                                <ul class="about-link">
+                                    <li class="go-home"><a href="">Home</a></li>
+                                    <li class="about-p"><span>Address</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- breadcrumb end -->
+        <!-- faq's collapse start -->
+        <section class="address-area section-tb-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <div class="address-title">
+                            <h1>Add Address</h1>
+                        </div>
+                      
+                        <div class="add-area">
+                           
+                            <div class="add-title">
+                                <h4>Add a new address</h4>
+                            </div>
+                            <form>
+                            <div class="address-content">
+                                <ul class="address-input">
+                                    <li class="type-add">
+                                        <label>First name</label>
+                                        {{form.receiver_name}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>No:,Street,Area</label>
+                                        {{form.add_line1}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>City</label>
+                                       {{form.city}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>State</label>
+                                        {{form.state}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>Country</label>
+                                       {{form.country}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>Pincode</label>
+                                        {{form.pincode}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>Landmark</label>
+                                        {{form.landmark}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>Phone Number</label>
+                                        {{form.receiver_number}}
+                                    </li>
+                                    <li class="type-add">
+                                        <label>Email</label>
+                                        {{form.receiver_email}}
+                                    </li>
+                                  
+                                </ul>
+                               
+                                <div class="add-link">
+                                    <input type="submit" value="Add Address" class="btn btn-style1" />
+                                    
+                                </div>
+                            </div>
+                                </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- faq's collapse end -->
+
+
+{% endblock %}

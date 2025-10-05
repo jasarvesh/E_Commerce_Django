@@ -1,0 +1,99 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+<!-- user profile section -->
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)">
+                                    <img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid">
+                                </a>
+                            </div>
+                            <div class="order-name">
+                                <h4>{{ user.first_name }} {{ user.last_name }}</h4>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href="{% url 'user_profile' %}">View Profile</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'email'  %}">Change Email</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'phone number'  %}">Change Phone Number</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'password' %}">Change Password</a></li>
+                                <li class="profile-li"><a href="{% url 'logout' %}">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="profile-wishlist">
+                        <div class="card shadow rounded-4 p-4 border-0">
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="{% static 'image/user-ava.jpg' %}" alt="User Avatar" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                <div>
+                                    <h4 class="mb-1">{{user.first_name}} {{user.last_name}}</h4>
+                                </div>
+                            </div>
+                            <hr />
+                            <h5 class="mb-3">User Profile Details</h5>
+                            <div class="row text-start">
+                                <div class="col-md-6 mb-3">
+                                    <strong>First Name:</strong>
+                                    <p class="mb-0">{{user.first_name}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Last Name:</strong>
+                                    <p class="mb-0">{{user.last_name}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Email:</strong>
+                                    <p class="mb-0">{{user.email}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Phone Number:</strong>
+                                    <p class="mb-0">{{user.phone_number}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Address:</strong>
+                                    <p class="mb-0">{{user.ep1}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>City:</strong>
+                                    <p class="mb-0">{{user.ep2}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>State:</strong>
+                                    <p class="mb-0">{{user.ep3}}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Pincode:</strong>
+                                    <p class="mb-0">{{user.ep4}}</p>
+                                </div>
+                                <div class="text-end">
+                                    <a href="{% url 'edit_profile' %}" class="btn btn-style1 mt-3">Edit Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

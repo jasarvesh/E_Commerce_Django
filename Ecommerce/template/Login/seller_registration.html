@@ -1,0 +1,225 @@
+{% extends 'layout_main.html' %}
+{% block content %}
+<div class="profile-form">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Seller Information -->
+        <ul class="pro-input-label">
+            <li>
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Full Name" value="{{ request.POST.name }}" required>
+                {% if errors.name %}<span class="error">{{ errors.name.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Email Address</label>
+                <input type="email" name="e_mail" placeholder="Email Address" value="{{ request.POST.e_mail }}" required>
+                {% if errors.e_mail %}<span class="error">{{ errors.e_mail.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>Phone Number</label>
+                <input type="text" name="ph_no" placeholder="Phone Number" value="{{ request.POST.ph_no }}" required>
+                {% if errors.ph_no %}<span class="error">{{ errors.ph_no.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Profile Picture</label>
+                <input type="file" name="profile_pic" value="{{ request.POST.profile_pic }}">
+                {% if errors.profile_pic %}<span class="error">{{ errors.profile_pic.0 }}</span>{% endif %}
+            </li>
+        </ul>
+
+        <!-- Business Details -->
+        <ul class="pro-input-label">
+            <li>
+                <label>Business Name</label>
+                <input type="text" name="business_name" placeholder="Business Name" value="{{ request.POST.business_name }}" required>
+                {% if errors.business_name %}<span class="error">{{ errors.business_name.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Business Type</label>
+                <select name="business_type">
+                    <option value="Individual" {% if request.POST.business_type|default:''= ="Individual" %}selected{% endif %}>Individual</option>
+                    <option value="Sole Proprietor" {% if request.POST.business_type|default:''= ="Sole Proprietor" %}selected{% endif %}>Sole Proprietor</option>
+                    <option value="Pvt Ltd" {% if request.POST.business_type|default:''= ="Pvt Ltd" %}selected{% endif %}>Pvt Ltd</option>
+                    <option value="LLP" {% if request.POST.business_type|default:''= ="LLP" %}selected{% endif %}>LLP</option>
+                    <option value="Partnership" {% if request.POST.business_type|default:''= ="Partnership" %}selected{% endif %}>Partnership</option>
+                    <option value="Other" {% if request.POST.business_type|default:''= ="Other" %}selected{% endif %}>Other</option>
+
+                </select>
+                {% if errors.business_type %}
+                <span class="error">{{ errors.business_type.0 }}</span>
+                {% endif %}
+            </li>
+
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>Sectors for Product</label>
+                <select name="sectors">
+                    {% for option in "Technology,Fashion,Healthcare,Food & Beverages,Automobile,Education,Other".split(',') %}
+                    <option value="{{ option }}" {% if request.POST.sectors= =option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors.sectors %}<span class="error">{{ errors.sectors.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>GST Number</label>
+                <input type="text" name="gst_no" placeholder="GST Number" value="{{ request.POST.gst_no }}">
+                {% if errors.gst_no %}<span class="error">{{ errors.gst_no.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>PAN Number</label>
+                <input type="text" name="pan_no" placeholder="PAN Number" value="{{ request.POST.pan_no }}">
+                {% if errors.pan_no %}<span class="error">{{ errors.pan_no.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>Business Registration Number</label>
+                <input type="text" name="business_reg_no" placeholder="Business Registration Number" value="{{ request.POST.business_reg_no }}">
+                {% if errors.business_reg_no %}<span class="error">{{ errors.business_reg_no.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Website Link</label>
+                <input type="url" name="web_link" placeholder="Website " value="{{ request.POST.web_link }}">
+                {% if errors.web_link %}<span class="error">{{ errors.web_link.0 }}</span>{% endif %}
+            </li>
+        </ul>
+
+        <!-- Address Details -->
+        <ul class="pro-input-label">
+            <li>
+                <label>Building Number</label>
+                <input type="text" name="house_no" placeholder="House Number" value="{{ request.POST.house_no }}" required>
+                {% if errors.house_no %}<span class="error">{{ errors.house_no.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Street Address</label>
+                <input type="text" name="street_add" placeholder="Street Address" value="{{ request.POST.street_add }}" required>
+                {% if errors.street_add %}<span class="error">{{ errors.street_add.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>City</label>
+                <input type="text" name="city" placeholder="City" value="{{ request.POST.city }}" required>
+                {% if errors.city %}<span class="error">{{ errors.city.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>State</label>
+                <input type="text" name="state" placeholder="State" value="{{ request.POST.state }}" required>
+                {% if errors.state %}<span class="error">{{ errors.state.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>Pincode</label>
+                <input type="text" name="pincode" placeholder="Pincode" value="{{ request.POST.pincode }}" required>
+                {% if errors.pincode %}<span class="error">{{ errors.pincode.0 }}</span>{% endif %}
+            </li>
+        </ul>
+
+        <!-- Bank Details -->
+        <ul class="pro-input-label">
+            <li>
+                <label>Bank Account Holder Name</label>
+                <input type="text" name="acc_holder_name" placeholder="Account Holder Name" value="{{ request.POST.acc_holder_name }}" required>
+                {% if errors.acc_holder_name %}<span class="error">{{ errors.acc_holder_name.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Bank Name</label>
+                <input type="text" name="bank_name" placeholder="Bank Name" value="{{ request.POST.bank_name }}" required>
+                {% if errors.bank_name %}<span class="error">{{ errors.bank_name.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>Account Number</label>
+                <input type="text" name="account_no" placeholder="Account Number" value="{{ request.POST.account_no }}" required>
+                {% if errors.account_no %}<span class="error">{{ errors.account_no.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>IFSC Code</label>
+                <input type="text" name="ifsc_code" placeholder="IFSC Code" value="{{ request.POST.ifsc_code }}" required>
+                {% if errors.ifsc_code %}<span class="error">{{ errors.ifsc_code.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>MICR Code</label>
+                <input type="text" name="micr_code" placeholder="MICR Code" value="{{ request.POST.micr_code }}" required>
+                {% if errors.micr_code %}<span class="error">{{ errors.micr_code.0 }}</span>{% endif %}
+            </li>
+        </ul>
+        <ul class="pro-input-label">
+            <li>
+                <label>UPI ID (optional)</label>
+                <input type="text" name="upi_id" placeholder="UPI ID" value="{{ request.POST.upi_id }}">
+                {% if errors.upi_id %}<span class="error">{{ errors.upi_id.0 }}</span>{% endif %}
+            </li>
+        </ul>
+
+        <!-- Documents Upload -->
+        <ul class="pro-input-label">
+            <li>
+                <label>GST Certificate</label>
+                <input type="file" name="gst_cert" value="{{ request.POST.gst_cert }}">
+                {% if errors.gst_cert %}<span class="error">{{ errors.gst_cert.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Business Registration Certificate</label>
+                <input type="file" name="business_reg_cert" value="{{ request.POST.business_reg_cert}}">
+                {% if errors.business_reg_cert %}<span class="error">{{ errors.business_reg_cert.0 }}</span>{% endif %}
+            </li>
+        </ul>
+
+        <ul class="pro-input-label">
+            <li>
+                <label>Cancelled Cheque / Passbook</label>
+                <input type="file" name="passbook" value="{{ request.POST.passbook }}">
+                {% if errors.passbook %}<span class="error">{{ errors.passbook.0 }}</span>{% endif %}
+            </li>
+            <li>
+                <label>Address Proof</label>
+                <input type="file" name="add_proof" value="{{ request.POST.add_proof }}">
+                {% if errors.add_proof %}<span class="error">{{ errors.add_proof.0 }}</span>{% endif %}
+            </li>
+        </ul>
+
+        <!-- Terms & Agreement -->
+        <ul class="pro-submit">
+            <li>
+                <input type="checkbox" name="terms_conditions" required>
+                <label>Agree to Terms & Conditions</label>
+            </li>
+            <li>
+                <input type="checkbox" name="privacy_policy" required>
+                <label>Agree to Privacy Policy</label>
+            </li>
+            <li>
+                <input type="checkbox" name="content_verification" required>
+                <label>I confirm that the above information is correct.</label>
+            </li>
+        </ul>
+
+        <!-- Submit -->
+        <ul class="pro-submit">
+            <li>
+                <button type="submit" class="btn btn-style1">Register as Seller</button>
+            </li>
+        </ul>
+    </form>
+</div>
+
+<style>
+    .error {
+        color: red;
+        font-size: 14px;
+    }
+</style>
+
+{% endblock %}

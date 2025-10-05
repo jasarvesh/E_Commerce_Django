@@ -1,0 +1,94 @@
+{% extends 'layout_main.html' %}
+{% block content %}
+<!-- faq's collapse start -->
+<style>
+
+    
+
+    .faq-ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+        gap: 24px;
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        width: 100%;
+        
+        
+    }
+
+    .faq-li {
+        background-color: #f9f9f9;
+        flex: 5;
+        padding: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    
+
+    @media screen and (max-width: 768px) {
+        .faq-ul {
+            grid-template-columns: 1fr; /* Single column on mobile */
+        }
+    }
+
+
+
+</style>
+<section class="faqs-area section-tb-padding">
+    <div class="container">
+        <div class="row" style="width:100%;">
+            <div class="col" style="width:100%;">
+                <div class="faq-title">
+                    <h1>FAQ's</h1>
+                    <p>Below are frequently asked questions, you may find the answer for yourself</p>
+                </div>
+                <div class="faq">
+                    <ul class="faq-ul">
+                        {% for faq in faqs %}
+                        <li class="faq-li">
+                            <h3> {{faq.question}} </h3>
+                            <span class="faq-desc mt-2" >{{faq.answer}}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    
+                    <!--<a href="contact.html" class="btn-style1">Still have a question?</a>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- faq's collapse end -->
+<!-- collapse start -->
+<section class="faq-collapse section-b-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="faq-title">
+                    <h1>General questions</h1>
+                    <div class="m-drop-search">
+                        <input type="text" name="search" placeholder="Search products, brands or advice">
+                        <a href="" class="search-btn"><i class="fa fa-search"></i></a>
+                    </div>
+                </div>
+               
+                {% for general in generals %}
+                <div class="faq-start">
+                    <a href="#collapse-{{ general.id }}" data-bs-toggle="collapse" class="collapse-title">{{ general.question }}</a>
+                    <div class="collapse collapse-content" id="collapse-{{ general.id }}">
+                        <p>{{ general.answer }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!--<a href="#" class="btn-style1">View all questions</a>-->
+            </div>
+        </div>
+    </div>
+</section>
+<!-- collapse end -->
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)">
+                                    <img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid">
+                                </a>
+                            </div>
+                            <div class="order-name">
+                                <h4>{{ user.first_name }} {{ user.last_name }}</h4>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href="{% url 'user_profile' %}">View Profile</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'email'  %}">Change Email</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'phone number'  %}">Change Phone Number</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'password' %}">Change Password</a></li>
+                                <li class="profile-li"><a href="{% url 'logout' %}">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="profile-wishlist">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="card shadow rounded-4 p-4 border-0">
+                                <div class="d-flex align-items-center mb-4">
+                                    <img src="{% static 'image/user-ava.jpg' %}" alt="User Avatar" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                    <div>
+                                        <h4 class="mb-1">{{ user.first_name }} {{ user.last_name }}</h4>
+                                    </div>
+                                </div>
+                                <hr />
+                                <h5 class="mb-3">Edit Profile Details</h5>
+                                <div class="row text-start">
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>First Name:</strong></label>
+                                        <input type="text" name="first_name" value="{{ user.first_name }}" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>Last Name:</strong></label>
+                                        <input type="text" name="last_name" value="{{ user.last_name }}" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>Email:</strong></label>
+                                        <p class="form-control-plaintext">{{ user.email }}</p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>Phone Number:</strong></label>
+                                        <p class="form-control-plaintext">{{ user.phone_number }}</p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>Address:</strong></label>
+                                        <input type="text" name="address" value="{{ user.ep1 }}" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>City:</strong></label>
+                                        <input type="text" name="city" value="{{ user.ep2 }}" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>State:</strong></label>
+                                        <input type="text" name="state" value="{{ user.ep3 }}" class="form-control">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label><strong>Pincode:</strong></label>
+                                        <input type="text" name="pincode" value="{{ user.ep4 }}" class="form-control">
+                                    </div>
+                                    <div class="d-flex justify-content-end gap-2 mt-3">
+                                        <a href="{% url 'user_profile' %}" class="btn btn-style1 ">CANCEL</a>
+                                        <button type="submit" class="btn btn-style1">Save Changes</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div> <!-- end profile-wishlist -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

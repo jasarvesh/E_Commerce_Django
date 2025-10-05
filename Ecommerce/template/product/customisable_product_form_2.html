@@ -1,0 +1,297 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+<style>
+    .image-wrapper {
+        position: relative;
+        display: inline-block;
+        margin: 20px;
+    }
+
+        .image-wrapper img {
+            max-width: 100%;
+            display: block;
+            cursor: crosshair;
+        }
+    .popup {
+        background-color: rgba(255, 255, 255, 0.8);
+        border: 2px dashed #444;
+        position: absolute;
+        resize: both;
+        overflow: auto;
+        padding: 5px;
+        cursor: move;
+        box-sizing: border-box;
+        z-index: 10;
+    }
+
+        .popup .close-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+        }
+
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+</style>
+<!-- breadcrumb start -->
+<section class="about-breadcrumb">
+    <div class="about-back section-tb-padding" style="background-image: url({% static '/image/clothing/cloth4.jpg' %})">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="about-l">
+                        <ul class="about-link">
+                            <li class="go-home"><span>Home</span></li>
+                            <li class="about-p"><span>Customisation</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb end -->
+<!-- wishlist start -->
+<section class="wishlist-page section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-item">
+                            <span class="wishlist-head">Add Markers For Customisation:</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-all-pro">
+                            <!--<div class="wishlist-pro">-->
+                            <div class="image-wrapper" id="wrapper1">
+                                <img id="img1" src="data:image/png;base64,{{cust_data_image1}}" style="background-size: contain;width: 400px;height: 400px;border: 3px solid #ddd;border-radius: 10px;box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);padding: 5px;background-color: #fff;" class="img-fluid" alt="image">
+                            </div>
+
+                            {% if cust_data_image2 %}
+                            <div class="image-wrapper" id="wrapper2">
+                                <img id="img2" src="data:image/png;base64,{{cust_data_image2}}" style="background-size: contain;width: 400px;height: 400px;border: 3px solid #ddd;border-radius: 10px;box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);padding: 5px;background-color: #fff;" class="img-fluid" alt="image">
+                            </div>
+
+                            {% endif %}
+                            <!--</div>-->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-all-pro">
+                            <div class="wishlist-pro">
+                                <div class="pro-details">
+                                    <h4>Click on the images to add markers.</h4>
+                                    <p>Maximum 2 markers per image.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-all-pro">
+                            <div class="wishlist-pro">
+                                <div class="pro-details">
+                                    <form method="POST" action="" enctype="multipart/form-data">
+                                        {% csrf_token %}
+
+                                        <!-- Image 1 -->
+                                        <input type="hidden" name="image1_popup1_x" id="image1_popup1_x" />
+                                        <input type="hidden" name="image1_popup1_y" id="image1_popup1_y" />
+                                        <input type="hidden" name="image1_popup1_width" id="image1_popup1_width" />
+                                        <input type="hidden" name="image1_popup1_height" id="image1_popup1_height" />
+                                        <input type="hidden" name="image1_popup2_x" id="image1_popup2_x" />
+                                        <input type="hidden" name="image1_popup2_y" id="image1_popup2_y" />
+                                        <input type="hidden" name="image1_popup2_width" id="image1_popup2_width" />
+                                        <input type="hidden" name="image1_popup2_height" id="image1_popup2_height" />
+
+                                        <!-- Image 2 -->
+                                        {% if cust_data_image2 %}
+                                        <input type="hidden" name="image2_popup1_x" id="image2_popup1_x" />
+                                        <input type="hidden" name="image2_popup1_y" id="image2_popup1_y" />
+                                        <input type="hidden" name="image2_popup1_width" id="image2_popup1_width" />
+                                        <input type="hidden" name="image2_popup1_height" id="image2_popup1_height" />
+                                        <input type="hidden" name="image2_popup2_x" id="image2_popup2_x" />
+                                        <input type="hidden" name="image2_popup2_y" id="image2_popup2_y" />
+                                        <input type="hidden" name="image2_popup2_width" id="image2_popup2_width" />
+                                        <input type="hidden" name="image2_popup2_height" id="image2_popup2_height" />
+                                        {% endif %}
+
+                                        <button type="submit" class="btn btn-style1">Save Markers</button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+</section>
+<!-- wishlist end -->
+<script>
+    function createPopupHandler(imgId, wrapperId, prefix) {
+        const wrapper = document.getElementById(wrapperId);
+
+        wrapper.addEventListener('click', (event) => {
+            if (event.target.closest('.popup')) return;
+
+            const popups = wrapper.querySelectorAll('.popup');
+            if (popups.length >= 2) {
+                alert("Only 2 popups allowed per image.");
+                return;
+            }
+
+            const rect = wrapper.getBoundingClientRect();
+            const xPercent = ((event.clientX - rect.left) / rect.width) * 100;
+            const yPercent = ((event.clientY - rect.top) / rect.height) * 100;
+
+            const popup = createPopup(xPercent, yPercent, wrapper, prefix);
+            wrapper.appendChild(popup);
+            updateFormFields(wrapper, prefix);
+        });
+    }
+
+    function createPopup(xPercent, yPercent, wrapper, prefix) {
+        const popup = document.createElement('div');
+        popup.className = 'popup';
+        popup.style.left = `${xPercent}%`;
+        popup.style.top = `${yPercent}%`;
+        popup.style.position = 'absolute';
+        popup.style.width = '10%'; // default size in %
+        popup.style.height = '10%';
+        popup.textContent = 'Drag or resize me!';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.textContent = 'x';
+        closeBtn.className = 'close-btn';
+        closeBtn.onclick = (e) => {
+            e.stopPropagation();
+            popup.remove();
+            updateFormFields(wrapper, prefix);
+        };
+
+        popup.appendChild(closeBtn);
+        makeDraggable(popup, wrapper);
+        observePopup(popup, wrapper, prefix);
+        return popup;
+    }
+
+    function observePopup(popup, wrapper, prefix) {
+        const observer = new ResizeObserver(() => updateFormFields(wrapper, prefix));
+        observer.observe(popup);
+    }
+
+    function updateFormFields(wrapper, prefix) {
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const popups = wrapper.querySelectorAll('.popup');
+
+        for (let i = 0; i < 2; i++) {
+            const popup = popups[i];
+            const suffix = `popup${i + 1}`;
+            const xInput = document.querySelector(`input[name="${prefix}_${suffix}_x"]`);
+            const yInput = document.querySelector(`input[name="${prefix}_${suffix}_y"]`);
+            const widthInput = document.querySelector(`input[name="${prefix}_${suffix}_width"]`);
+            const heightInput = document.querySelector(`input[name="${prefix}_${suffix}_height"]`);
+
+            if (popup) {
+                const popupRect = popup.getBoundingClientRect();
+
+                const leftPercent = ((popupRect.left - wrapperRect.left) / wrapperRect.width) * 100;
+                const topPercent = ((popupRect.top - wrapperRect.top) / wrapperRect.height) * 100;
+                const widthPercent = (popupRect.width / wrapperRect.width) * 100;
+                const heightPercent = (popupRect.height / wrapperRect.height) * 100;
+
+                xInput.value = leftPercent.toFixed(2);
+                yInput.value = topPercent.toFixed(2);
+                widthInput.value = widthPercent.toFixed(2);
+                heightInput.value = heightPercent.toFixed(2);
+
+                popup.style.left = `${leftPercent}%`;
+                popup.style.top = `${topPercent}%`;
+                popup.style.width = `${widthPercent}%`;
+                popup.style.height = `${heightPercent}%`;
+            } else {
+                xInput.value = '';
+                yInput.value = '';
+                widthInput.value = '';
+                heightInput.value = '';
+            }
+        }
+    }
+
+    function makeDraggable(el, wrapper) {
+        let isDragging = false, offsetX = 0, offsetY = 0;
+
+        el.addEventListener('mousedown', (e) => {
+            if (e.target.classList.contains('close-btn')) return;
+            isDragging = true;
+            const rect = el.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            el.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+
+            const wrapperRect = wrapper.getBoundingClientRect();
+            let x = ((e.clientX - offsetX - wrapperRect.left) / wrapperRect.width) * 100;
+            let y = ((e.clientY - offsetY - wrapperRect.top) / wrapperRect.height) * 100;
+
+            x = Math.max(0, Math.min(100, x));
+            y = Math.max(0, Math.min(100, y));
+
+            el.style.left = `${x}%`;
+            el.style.top = `${y}%`;
+            updateFormFields(wrapper, wrapper.id.replace('wrapper', 'image'));
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            el.style.cursor = 'move';
+        });
+    }
+
+    // Call for both images
+    createPopupHandler('img1', 'wrapper1', 'image1');
+    createPopupHandler('img2', 'wrapper2', 'image2');
+</script>
+
+
+{% endblock %}

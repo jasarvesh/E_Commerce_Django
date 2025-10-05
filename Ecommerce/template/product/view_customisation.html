@@ -1,0 +1,216 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+<style>
+    .image-wrapper {
+        position: relative;
+        display: inline-block;
+        margin: 20px;
+    }
+
+        .image-wrapper img {
+            max-width: 100%;
+            display: block;
+        }
+    {% if method == 'post' %}
+    .popup {
+        position: absolute;
+        border: 2px solid #000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        box-sizing: border-box;
+        pointer-events: none;
+        background-position: center;
+    }
+{% else %}
+    .popup {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.95);
+        border: 2px solid #000;
+        padding: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        box-sizing: border-box;
+        pointer-events: none;
+    }
+    {% endif %}
+
+</style>
+<!-- breadcrumb start -->
+<section class="about-breadcrumb">
+    <div class="about-back section-tb-padding" style="background-image: url({% static '/image/clothing/cloth4.jpg' %})">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="about-l">
+                        <ul class="about-link">
+                            <li class="go-home"><span>Home</span></li>
+                            <li class="about-p"><span>Customisation</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb end -->
+<!-- wishlist start -->
+<section class="wishlist-page section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-item">
+                            <span class="wishlist-head">Add Markers For Customisation:</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-all-pro">
+                            <!--<div class="wishlist-pro">-->
+                            <div class="image-wrapper" id="wrapper1">
+                                <img src="data:image/jpeg;base64,{{cust_data.image1}}" alt="Image 1">
+                                {% if cust_data.image1_popup1_x %}
+                                <div class="popup" style="
+            left: {{ cust_data.image1_popup1_x }}%;
+            top: {{ cust_data.image1_popup1_y }}%;
+            width: {{ cust_data.image1_popup1_width }}%;
+            height: {{ cust_data.image1_popup1_height }}%;
+            {% if cust_data.image1_popup1 %}
+background-image: url('data:image/png;base64,{{ cust_data.image1_popup1 }}');
+background-size: cover;
+background-repeat: no-repeat;
+{% endif %}
+        ">
+                                    {% if method != 'post' %}
+                                    Image 1 Popup 1
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                {% if cust_data.image1_popup2_x %}
+                                <div class="popup" style="
+            left: {{ cust_data.image1_popup2_x }}%;
+            top: {{ cust_data.image1_popup2_y }}%;
+            width: {{ cust_data.image1_popup2_width }}%;
+            height: {{ cust_data.image1_popup2_height }}%;
+            {% if cust_data.image1_popup2 %}
+background-image: url('data:image/png;base64,{{ cust_data.image1_popup2 }}');
+background-size: cover;
+background-repeat: no-repeat;
+{% endif %}
+        ">
+                                    {% if method != 'post' %}
+                                    Image 1 Popup 2
+                                    {% endif %}
+
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {% if cust_data.image2 %}
+                            <div class="image-wrapper" id="wrapper2">
+                                <img src="data:image/jpeg;base64,{{cust_data.image2}}" alt="Image 2">
+                                {% if cust_data.image2_popup1_x %}
+                                <div class="popup" style="
+            left: {{ cust_data.image2_popup1_x }}%;
+            top: {{ cust_data.image2_popup1_y }}%;
+            width: {{ cust_data.image2_popup1_width }}%;
+            height: {{ cust_data.image2_popup1_height }}%;
+           {% if cust_data.image2_popup1 %}
+background-image: url('data:image/png;base64,{{ cust_data.image2_popup1 }}');
+background-size: cover;
+background-repeat: no-repeat;
+{% endif %}
+        ">
+                                    {% if method != 'post' %}
+                                    Image 2 Popup 1
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                {% if cust_data.image2_popup2_x %}
+                                <div class="popup" style="
+            left: {{ cust_data.image2_popup2_x }}%;
+            top: {{ cust_data.image2_popup2_y }}%;
+            width: {{ cust_data.image2_popup2_width }}%;
+            height: {{ cust_data.image2_popup2_height }}%;
+            {% if cust_data.image2_popup2 %}
+background-image: url('data:image/png;base64,{{ cust_data.image2_popup2 }}');
+background-size: cover;
+background-repeat: no-repeat;
+{% endif %}
+        ">
+                                    {% if method != 'post' %}
+                                    Image 2 Popup 2
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                            <!--</div>-->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wishlist-area">
+                    <div class="wishlist-details">
+                        <div class="wishlist-all-pro">
+                            <div class="wishlist-pro">
+                                <div class="pro-details">
+                                    <form method="POST" action="" enctype="multipart/form-data">
+                                        {% csrf_token %}
+
+                                        <!-- Image 1 -->
+                                        <label>Image 1 Popup1</label>
+                                        <input type="file" class="form-control" name="image1_popup1" id="image1_popup1" />
+
+                                        <input type="checkbox" id="agree" name="agreermbg11">
+                                        <label for="agree">Remove Background of the Image 1 popup 1</label>
+
+                                        <label>Image 1 Popup2</label>
+                                        <input type="file" class="form-control" name="image1_popup2" id="image1_popup2" />
+
+                                        <input type="checkbox" id="agree" name="agreermbg12">
+                                        <label for="agree">Remove Background of the Image 1 popup 2</label>
+
+                                        {% if cust_data.image2 %}
+                                        <label>Image 2 Popup1</label>
+                                        <input type="file" class="form-control" name="image2_popup1" id="image2_popup1" />
+
+                                        <input type="checkbox" id="agree" name="agreermbg21">
+                                        <label for="agree">Remove Background of the Image 2 popup 1</label>
+
+                                        <label>Image 2 Popup2</label>
+                                        <input type="file" class="form-control" name="image2_popup2" id="image2_popup2" />
+                                        
+                                        <input type="checkbox" id="agree" name="agreermbg22">
+                                        <label for="agree">Remove Background of the Image 2 popup 2</label>
+                                       
+                                        {% endif %}
+                                        <button type="submit" class="btn btn-style1">View Results</button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+</section>
+<!-- wishlist end -->
+
+
+{% endblock %}

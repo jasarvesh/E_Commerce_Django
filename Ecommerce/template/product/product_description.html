@@ -1,0 +1,61 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)"><img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid"></a>
+                            </div>
+                            <div class="order-name">
+                                <h4>Andrew louise</h4>
+                                <span>Joined april 06, 2021</span>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href="{% url 'order_history_seller' %}"><span>Orders</span> <span class="pro-count">5</span></a></li>
+                                <li class="profile-li"><a href="">Profile</a></li>
+                                {% if edit %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}">Add Product</a></li>
+                                {% else %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}" class="active">Add Product</a></li>
+                                {% endif %}
+                                <li class="profile-li"><a href="{% url 'view_product_seller' %}">View Products</a></li>
+                                <li class="profile-li"><a href="{% url 'wishlist_display' %}"><span>Wishlist</span> <span class="pro-count">3</span></a></li>
+                                <li class="profile-li"><a href=""><span>My tickets</span> <span class="pro-count">4</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="profile-wishlist">
+                        <form method="POST"  action="{% url 'product_description' iddata=iddata %}">
+                            {% csrf_token %}
+                            <div class="pro-add-title">
+                                <h4>Product Description</h4>
+                            </div>
+                            <ul class="row add-label-input mt-2">
+                                <li class="col-12">
+                                    <label>Product Description*</label>
+                                    <textarea name="product_description" class="form-control" rows="6">{{ product_description }}</textarea>
+                                </li>
+                            </ul>
+                            <ul class="pro-submit my-3 d-flex gap-3">
+                                <li>
+                                    <button type="submit" name="action" value="generate" class="btn btn-style1">Generate AI Description</button>
+                                </li>
+                                <li>
+                                    <button type="submit" name="action" value="save" class="btn btn-style1">Save Changes</button>
+                                </li>
+                            </ul>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

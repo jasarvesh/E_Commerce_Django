@@ -1,0 +1,353 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+<!-- breadcrumb start -->
+<section class="about-breadcrumb">
+    <div class="about-back section-tb-padding" style="background-image: url({% static 'image/clothing/cloth4.jpg' %})">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="about-l">
+                        <ul class="about-link">
+                            <li class="go-home"><a href="">Home</a></li>
+                            <li class="about-p"><span>Results for Search</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb end -->
+<!-- grid-list start -->
+<section class="section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-12">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <div class="all-filter">
+
+                        <!-- Categories -->
+                        <div class="categories-page-filter mb-3">
+                            <h4 class="filter-title">Category</h4>
+                            <select name="category" class="form-select">
+                                <option value="">All Categories</option>
+                                {% for cat in category %}
+                                <option value="{{ cat.category_name }}">{{ cat.category_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Size -->
+                        <div class="pro-size mb-3">
+                            <h4 class="filter-title">Size</h4>
+                            <select name="size" class="form-select">
+                                <option value="">All Sizes</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <!-- Add more sizes if needed -->
+                            </select>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="price-filter mb-3">
+                            <h4 class="filter-title">Price Range</h4>
+                            <div class="d-flex gap-2">
+                                <input type="number" name="min_price" class="form-control" placeholder="Min Price">
+                                <input type="number" name="max_price" class="form-control" placeholder="Max Price">
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="rating-filter mb-3">
+                            <h4 class="filter-title">Rating</h4>
+                            <select name="rating" class="form-select">
+                                <option value="">All Ratings</option>
+                                <option value="4">4 Stars & Up</option>
+                                <option value="3">3 Stars & Up</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="mb-4">
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                        </div>
+
+                        <!-- Optional Banner -->
+                        <div class="filter-banner">
+                            <a href="" class="grid-banner">
+                                <img src="{% static 'image/grid-banner.jpg' %}" class="img-fluid" alt="image">
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-9 col-md-8 col-12">
+                <div class="grid-list-banner" style="background-image: url({% static 'image/slider17.jpg' %});">
+                    <div class="grid-banner-content">
+                        <h4>Bestseller</h4>
+                        <p>Praesent dapibus, neque id cursus Ucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, facilisis luc...</p>
+                    </div>
+                </div>
+                <div class="grid-list-area">
+                    <div class="grid-list-select">
+                        <ul class="grid-list">
+                            <li class="colloction-icn"><a href=""><i class="ti-layout-list-thumb"></i></a></li>
+
+                            <li class="colloction-icn three-grid"><a href="" class="active"><i class="ti-layout-grid3"></i></a></li>
+
+                        </ul>
+
+                    </div>
+                    <div class="grid-pro">
+                        <ul class="grid-product">
+                            {% for entry in product %}
+                            <li class="grid-items">
+                                <div class="tred-pro">
+                                    <div class="tr-pro-img">
+                                        <a href="">
+                                            <img class="img-fluid" src="data:image/jpeg;base64,{{entry.product_image1}}" style="width:100%;height:100%" alt="pro-img1">
+
+                                        </a>
+                                    </div>
+                                    {% if entry.product_discount_percentage > 0  %}
+                                    <div class="Pro-lable">
+                                        <span class="p-discount">-{{entry.product_discount_percentage}}</span>
+                                    </div>
+                                    {% endif %}
+                                    <div class="pro-icn">
+                                        <a href="{% url 'wishlistentry' entry.product_id entry.size_id %}" class="w-c-q-icn"><i class="fa fa-heart"></i></a>
+                                        <a href="{% url 'product_detail' entry.product_id %}" class="w-c-q-icn"><i class="fa fa-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="caption">
+                                    <h3><a href="{% url 'product_detail' entry.product_id %}">{{entry.product_name}}({{entry.product_size}})</a></h3>
+                                    {% if entry.product_average_review_rate == 0 %}
+                                    <div class="rating">
+                                        <p>No Ratings were provided</p>
+                                    </div>
+                                    {% elif entry.product_average_review_rate == 1 %}
+                                    <div class="rating">
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star-o"></i>
+                                        <i class="fa fa-star-o"></i>
+                                        <i class="fa fa-star-o"></i>
+                                        <i class="fa fa-star-o"></i>
+                                    </div>
+                                    {% elif entry.product_average_review_rate == 2 %}
+                                    <div class="rating">
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star-o"></i>
+                                        <i class="fa fa-star-o"></i>
+                                        <i class="fa fa-star-o"></i>
+                                    </div>
+                                    {% elif entry.product_average_review_rate == 3 %}
+                                    <div class="rating">
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star-o"></i>
+                                        <i class="fa fa-star-o"></i>
+                                    </div>
+                                    {% elif entry.product_average_review_rate == 4 %}
+                                    <div class="rating">
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star-o"></i>
+                                    </div>
+                                    {% else  %}
+                                    <div class="rating">
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                        <i class="fa fa-star c-star"></i>
+                                    </div>
+                                    {% endif %}
+                                    {% if entry.old_price %}
+                                    <div class="pro-price">
+                                        <span class="new-price">Starts from</span>
+                                        <span class="new-price">{{entry.product_price}} &#8377;</span>
+                                        <span class="old-price"><del>{{entry.old_price}} &#8377;</del></span>
+                                    </div>
+                                    {% else %}
+                                    <div class="pro-price">
+                                        <span class="new-price">Starts from</span>
+                                        <span class="new-price">{{entry.product_price}} &#8377;</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="list-all-page">
+                    {% if page_obj.has_other_pages %}
+                    <span class="page-title">
+                        Showing {{ page_obj.start_index }} - {{ page_obj.end_index }} of {{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }}
+                    </span>
+                    <div class="page-number">
+                        {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}">&laquo;</a>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                        <a class="active" href="?page={{ num }}">{{ num }}</a>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <a href="?page={{ num }}">{{ num }}</a>
+                        {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}">&raquo;</a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- grid-list start -->
+{% comment %}
+<!-- grid-list start -->
+<section class="section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="grid-list-banner" style="background-image: url({% static 'image/slider17.jpg' %});">
+                    <div class="grid-banner-content">
+                        <h4>Bestseller</h4>
+                        <p>Praesent dapibus, neque id cursus Ucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, facilisis luc...</p>
+                    </div>
+                </div>
+                <div class="grid-list-area">
+                    <div class="grid-list-select">
+                        <ul class="grid-list">
+                            <li class="colloction-icn"><a href="" class="active"><i class="ti-layout-list-thumb"></i></a></li>
+                           
+                            <li class="colloction-icn three-grid"><a href=""><i class="ti-layout-grid3"></i></a></li>
+                          
+                        </ul>
+                        
+                    </div>
+                    <div class="list-product">
+                        {% for entry in product %}
+                        <div class="list-items">
+                            <div class="tred-pro">
+                                <div class="tr-pro-img">
+                                    <a href="">
+                                        <img class="img-fluid" src="data:image/jpeg;base64,{{entry.product_image1}}" style="width:100%;height:100%" alt="pro-img1">
+
+                                    </a>
+                                </div>
+                                {% if entry.product_discount_percentage > 0  %}
+                                <div class="Pro-lable">
+                                    <span class="p-discount">-{{entry.product_discount_percentage}}</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="caption">
+                                <h3><a href="{% url 'product_detail' entry.product_id %}">{{entry.product_name}}({{entry.product_size}})</a></h3>
+                                <p class="list-description">{{entry.product_description}}</p>
+                                {% if entry.product_average_review_rate == 0 %}
+                                <div class="rating">
+                                    <p>No Ratings were provided</p>
+                                </div>
+                                {% elif entry.product_average_review_rate == 1 %}
+                                <div class="rating">
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                {% elif entry.product_average_review_rate == 2 %}
+                                <div class="rating">
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                {% elif entry.product_average_review_rate == 3 %}
+                                <div class="rating">
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                {% elif entry.product_average_review_rate == 4 %}
+                                <div class="rating">
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                {% else  %}
+                                <div class="rating">
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                    <i class="fa fa-star c-star"></i>
+                                </div>
+                                {% endif %}
+                                {% if entry.old_price %}
+                                <div class="pro-price">
+                                    <span class="new-price">{{entry.product_price}} &#8377;</span>
+                                    <span class="old-price"><del>{{entry.old_price}} &#8377;</del></span>
+                                </div>
+                                {% else %}
+                                <div class="pro-price">
+                                    <span class="new-price">{{entry.product_price}} &#8377;</span>
+                                </div>
+                                {% endif %}
+                                <div class="pro-icn">
+                                    <a href="{% url 'wishlistentry' entry.product_id entry.size_id %}" class="w-c-q-icn"><i class="fa fa-heart"></i></a>
+                                    <a href="{% url 'product_detail' entry.product_id %}" class="w-c-q-icn"><i class="fa fa-eye"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="list-all-page">
+            <span class="page-title">Showing 1 - 17 of 17 result</span>
+            <div class="page-number">
+                <a href="" class="active">1</a>
+                <a href="">2</a>
+                <a href="">3</a>
+                <a href="">4</a>
+                <a href="javascript:void(0)"><i class="fa fa-angle-double-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- grid-list start -->
+{% endcomment %}
+{% endblock %}

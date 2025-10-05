@@ -1,0 +1,1578 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from spacingtech.com/html/vegist-final/vegist/register.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 18 Mar 2025 12:02:46 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- title -->
+    <title>Vegist - Multipurpose eCommerce HTML Template</title>
+    <meta name="description" content="A best clean, modern, stylish, creative, responsive theme for different eCommerce business or industries."/>
+    <meta name="keywords" content="organic food theme, vegetables, foof store, eCommerce html template, responsive, electronics store, furniture wood, fashion, furniture, mobile, watches, electronics, computers accessories, toys, jewellery, restaurant accessories"/>
+    <meta name="author" content="spacingtech_webify">
+    <!-- favicon -->
+    <link rel="shortcut icon" type="image/favicon" href="{% static 'image/fevicon.png' %}">
+    <!-- bootstrap -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}">
+    <!-- simple-line icon -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/simple-line-icons.css' %}">
+    <!-- font-awesome icon -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/font-awesome.min.css' %}">
+    <!-- themify icon -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/themify-icons.css' %}">
+    <!-- ion icon -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/ionicons.min.css' %}">
+    <!-- owl slider -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/owl.theme.default.min.css' %}">
+    <!-- swiper -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/swiper.min.css' %}">
+    <!-- animation -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/animate.css' %}">
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/responsive.css' %}">
+</head>
+<body class="home-1">
+    <!-- top notificationbar start -->
+    <section class="top1">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <ul class="top-home">
+                        <li class="top-home-li">
+                            <!-- currency start -->
+                            <div class="currency">
+                                <span class="currency-head">currency:</span>
+                                <div class="currency-drop">
+                                    <div class="eur">
+                                        <img class="img-fluid" src="image/c-icon1.png" alt="">
+                                        <span class="cur-name">EUR</span>
+                                    </div>
+                                    <ul class="all-currency">
+                                        <li>
+                                            <a href="javascript:void(0)">
+                                                <img class="img-fluid" src="image/c-icon4.png" alt="">
+                                                <span class="cur-name">AFN</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:void(0)">
+                                                <img class="img-fluid" src="image/c-icon2.png" alt="">
+                                                <span class="cur-name">BDT</span>
+                                                {% extends 'layout_main.html' %}
+
+                                                {% block content %}
+                                                <style>
+                                                    /* Custom styles for seller profile page */
+                                                    :root {
+                                                        --primary-color: #f0a830;
+                                                        --secondary-color: #6ba03e;
+                                                        --dark-color: #333;
+                                                        --light-color: #f7f7f7;
+                                                        --white-color: #fff;
+                                                        --border-color: #eee;
+                                                        --text-color: #444;
+                                                    }
+
+                                                    /* Main Container */
+                                                    .container {
+                                                        max-width: 1200px;
+                                                        margin: 2rem auto;
+                                                        padding: 0 2rem;
+                                                    }
+
+                                                    .section-title {
+                                                        font-size: 1.8rem;
+                                                        margin-bottom: 1.5rem;
+                                                        position: relative;
+                                                        padding-bottom: 10px;
+                                                        color: var(--dark-color);
+                                                    }
+
+                                                        .section-title:after {
+                                                            content: '';
+                                                            position: absolute;
+                                                            bottom: 0;
+                                                            left: 0;
+                                                            width: 60px;
+                                                            height: 3px;
+                                                            background: var(--primary-color);
+                                                        }
+
+                                                    /* Seller Profile Section */
+                                                    .profile-section {
+                                                        display: grid;
+                                                        grid-template-columns: 1fr 2fr;
+                                                        gap: 2rem;
+                                                        margin-bottom: 3rem;
+                                                        background-color: var(--white-color);
+                                                        border-radius: 10px;
+                                                        overflow: hidden;
+                                                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                                                        transition: transform 0.3s ease, box-shadow 0.3s ease;
+                                                    }
+
+                                                        .profile-section:hover {
+                                                            transform: translateY(-5px);
+                                                            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+                                                        }
+
+                                                    .profile-image {
+                                                        position: relative;
+                                                        overflow: hidden;
+                                                        min-height: 300px;
+                                                    }
+
+                                                        .profile-image img {
+                                                            width: 100%;
+                                                            height: 100%;
+                                                            object-fit: cover;
+                                                            transition: transform 0.5s ease;
+                                                        }
+
+                                                        .profile-image:hover img {
+                                                            transform: scale(1.05);
+                                                        }
+
+                                                    .profile-details {
+                                                        padding: 2rem;
+                                                    }
+
+                                                    .profile-name {
+                                                        font-size: 1.8rem;
+                                                        margin-bottom: 0.5rem;
+                                                        color: var(--dark-color);
+                                                    }
+
+                                                    .profile-title {
+                                                        color: var(--text-color);
+                                                        font-size: 1.1rem;
+                                                        margin-bottom: 1.5rem;
+                                                    }
+
+                                                    .profile-bio {
+                                                        margin-bottom: 1.5rem;
+                                                        line-height: 1.7;
+                                                        color: var(--text-color);
+                                                    }
+
+                                                    .profile-stats {
+                                                        display: flex;
+                                                        gap: 1.5rem;
+                                                        margin-bottom: 1.5rem;
+                                                    }
+
+                                                    .stat {
+                                                        text-align: center;
+                                                        transition: transform 0.3s ease;
+                                                    }
+
+                                                        .stat:hover {
+                                                            transform: translateY(-5px);
+                                                        }
+
+                                                    .stat-number {
+                                                        font-size: 1.5rem;
+                                                        font-weight: 700;
+                                                        color: var(--secondary-color);
+                                                    }
+
+                                                    .stat-label {
+                                                        font-size: 0.9rem;
+                                                        color: var(--text-color);
+                                                    }
+
+                                                    .profile-contact {
+                                                        margin-top: 1.5rem;
+                                                    }
+
+                                                    .contact-item {
+                                                        display: flex;
+                                                        align-items: center;
+                                                        margin-bottom: 0.8rem;
+                                                    }
+
+                                                    .contact-icon {
+                                                        width: 32px;
+                                                        height: 32px;
+                                                        margin-right: 10px;
+                                                        display: flex;
+                                                        align-items: center;
+                                                        justify-content: center;
+                                                        background-color: var(--primary-color);
+                                                        color: var(--white-color);
+                                                        border-radius: 50%;
+                                                        padding: 5px;
+                                                        transition: background-color 0.3s ease, transform 0.3s ease;
+                                                    }
+
+                                                    .contact-item:hover .contact-icon {
+                                                        background-color: var(--secondary-color);
+                                                        transform: rotate(360deg);
+                                                    }
+
+                                                    /* Product Showcase */
+                                                    .products-section {
+                                                        margin-bottom: 3rem;
+                                                    }
+
+                                                    .products-grid {
+                                                        display: grid;
+                                                        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                                                        gap: 1.5rem;
+                                                    }
+
+                                                    .product-card {
+                                                        background-color: var(--white-color);
+                                                        border-radius: 8px;
+                                                        overflow: hidden;
+                                                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+                                                        transition: transform 0.3s ease, box-shadow 0.3s ease;
+                                                    }
+
+                                                        .product-card:hover {
+                                                            transform: translateY(-10px);
+                                                            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                                                        }
+
+                                                    .product-image {
+                                                        height: 200px;
+                                                        overflow: hidden;
+                                                        position: relative;
+                                                    }
+
+                                                        .product-image::before {
+                                                            content: '';
+                                                            position: absolute;
+                                                            top: 0;
+                                                            left: 0;
+                                                            right: 0;
+                                                            bottom: 0;
+                                                            background: rgba(0, 0, 0, 0.05);
+                                                            opacity: 0;
+                                                            transition: opacity 0.3s ease;
+                                                            z-index: 1;
+                                                        }
+
+                                                    .product-card:hover .product-image::before {
+                                                        opacity: 1;
+                                                    }
+
+                                                    .product-image img {
+                                                        width: 100%;
+                                                        height: 100%;
+                                                        object-fit: cover;
+                                                        transition: transform 0.5s ease;
+                                                    }
+
+                                                    .product-card:hover .product-image img {
+                                                        transform: scale(1.1);
+                                                    }
+
+                                                    .product-info {
+                                                        padding: 1.2rem;
+                                                    }
+
+                                                    .product-name {
+                                                        font-size: 1.1rem;
+                                                        font-weight: 600;
+                                                        margin-bottom: 0.5rem;
+                                                        color: var(--dark-color);
+                                                        transition: color 0.3s ease;
+                                                    }
+
+                                                    .product-card:hover .product-name {
+                                                        color: var(--secondary-color);
+                                                    }
+
+                                                    .product-category {
+                                                        color: var(--text-color);
+                                                        font-size: 0.9rem;
+                                                        margin-bottom: 0.5rem;
+                                                    }
+
+                                                    .product-price {
+                                                        font-size: 1.2rem;
+                                                        font-weight: 700;
+                                                        color: var(--primary-color);
+                                                        margin-bottom: 0.8rem;
+                                                    }
+
+                                                    .product-rating {
+                                                        display: flex;
+                                                        align-items: center;
+                                                        margin-bottom: 0.8rem;
+                                                    }
+
+                                                    .stars {
+                                                        color: var(--primary-color);
+                                                        margin-right: 5px;
+                                                    }
+
+                                                    .rating-count {
+                                                        font-size: 0.85rem;
+                                                        color: var(--text-color);
+                                                    }
+
+                                                    .product-btn {
+                                                        display: block;
+                                                        width: 100%;
+                                                        padding: 0.8rem;
+                                                        background-color: var(--primary-color);
+                                                        color: var(--white-color);
+                                                        text-align: center;
+                                                        border: none;
+                                                        border-radius: 5px;
+                                                        font-weight: 600;
+                                                        cursor: pointer;
+                                                        transition: background-color 0.3s ease, transform 0.2s ease;
+                                                    }
+
+                                                        .product-btn:hover {
+                                                            background-color: var(--secondary-color);
+                                                            transform: translateY(-2px);
+                                                        }
+
+                                                        .product-btn:active {
+                                                            transform: translateY(0);
+                                                        }
+
+                                                    /* Shop Information */
+                                                    .shop-info {
+                                                        background: var(--white-color);
+                                                        border-radius: 10px;
+                                                        padding: 2rem;
+                                                        margin-top: 3rem;
+                                                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                                                    }
+
+                                                    .shop-details {
+                                                        display: grid;
+                                                        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                                                        gap: 2rem;
+                                                    }
+
+                                                    .shop-detail {
+                                                        transition: transform 0.3s ease;
+                                                    }
+
+                                                        .shop-detail:hover {
+                                                            transform: translateY(-5px);
+                                                        }
+
+                                                        .shop-detail h3 {
+                                                            font-size: 1.3rem;
+                                                            margin-bottom: 1rem;
+                                                            padding-bottom: 10px;
+                                                            border-bottom: 2px solid var(--border-color);
+                                                            color: var(--secondary-color);
+                                                        }
+
+                                                    .shop-hours {
+                                                        margin-bottom: 1rem;
+                                                    }
+
+                                                    .day {
+                                                        display: flex;
+                                                        justify-content: space-between;
+                                                        margin-bottom: 5px;
+                                                        color: var(--text-color);
+                                                    }
+
+                                                        .day:nth-child(odd) {
+                                                            background-color: rgba(240, 168, 48, 0.05);
+                                                            padding: 5px;
+                                                            border-radius: 4px;
+                                                        }
+
+                                                    .policy-item {
+                                                        margin-bottom: 0.8rem;
+                                                    }
+
+                                                    .policy-title {
+                                                        font-weight: 600;
+                                                        margin-bottom: 5px;
+                                                        color: var(--dark-color);
+                                                    }
+
+                                                    .policy-item p {
+                                                        color: var(--text-color);
+                                                        margin-bottom: 5px;
+                                                    }
+
+                                                    /* Reviews Section */
+                                                    .reviews-section {
+                                                        margin-top: 3rem;
+                                                    }
+
+                                                    .reviews-list {
+                                                        display: grid;
+                                                        gap: 1.5rem;
+                                                    }
+
+                                                    .review-card {
+                                                        background: var(--white-color);
+                                                        border-radius: 8px;
+                                                        padding: 1.5rem;
+                                                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+                                                        transition: transform 0.3s ease, box-shadow 0.3s ease;
+                                                        border-left: 4px solid transparent;
+                                                    }
+
+                                                        .review-card:hover {
+                                                            transform: translateX(5px);
+                                                            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+                                                            border-left: 4px solid var(--primary-color);
+                                                        }
+
+                                                    .review-header {
+                                                        display: flex;
+                                                        align-items: center;
+                                                        margin-bottom: 1rem;
+                                                    }
+
+                                                    .reviewer-avatar {
+                                                        width: 50px;
+                                                        height: 50px;
+                                                        border-radius: 50%;
+                                                        overflow: hidden;
+                                                        margin-right: 1rem;
+                                                        border: 2px solid var(--border-color);
+                                                        transition: border-color 0.3s ease;
+                                                    }
+
+                                                    .review-card:hover .reviewer-avatar {
+                                                        border-color: var(--primary-color);
+                                                    }
+
+                                                    .reviewer-avatar img {
+                                                        width: 100%;
+                                                        height: 100%;
+                                                        object-fit: cover;
+                                                        transition: transform 0.5s ease;
+                                                    }
+
+                                                    .review-card:hover .reviewer-avatar img {
+                                                        transform: scale(1.1);
+                                                    }
+
+                                                    .reviewer-info {
+                                                        flex: 1;
+                                                    }
+
+                                                    .reviewer-name {
+                                                        font-weight: 600;
+                                                        margin-bottom: 5px;
+                                                        color: var(--dark-color);
+                                                    }
+
+                                                    .review-date {
+                                                        font-size: 0.85rem;
+                                                        color: var(--text-color);
+                                                    }
+
+                                                    .review-rating {
+                                                        color: var(--primary-color);
+                                                        margin-bottom: 0.8rem;
+                                                    }
+
+                                                    .review-content {
+                                                        line-height: 1.7;
+                                                        color: var(--text-color);
+                                                    }
+
+                                                    /* Badge for HOT items */
+                                                    .hot-badge {
+                                                        position: absolute;
+                                                        top: 10px;
+                                                        right: 10px;
+                                                        background-color: var(--primary-color);
+                                                        color: white;
+                                                        padding: 5px 10px;
+                                                        border-radius: 3px;
+                                                        font-size: 0.75rem;
+                                                        font-weight: bold;
+                                                        z-index: 2;
+                                                        transform: translateY(0);
+                                                        animation: bounce 2s infinite;
+                                                    }
+
+                                                    @keyframes bounce {
+                                                        0%, 100% {
+                                                            transform: translateY(0);
+                                                        }
+
+                                                        50% {
+                                                            transform: translateY(-5px);
+                                                        }
+                                                    }
+
+                                                    /* Responsive Design */
+                                                    @media (max-width: 768px) {
+                                                        .profile-section {
+                                                            grid-template-columns: 1fr;
+                                                        }
+
+                                                        .shop-details {
+                                                            grid-template-columns: 1fr;
+                                                        }
+
+                                                        .products-grid {
+                                                            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                                                        }
+                                                    }
+                                                </style>
+
+                                                <!-- Main Content -->
+                                                <div class="container">
+                                                    <!-- Seller Profile -->
+                                                    <section class="profile-section">
+                                                        <div class="profile-image">
+                                                            <img src="/api/placeholder/600/800" alt="Seller Profile">
+                                                        </div>
+                                                        <div class="profile-details">
+                                                            <h2 class="profile-name">Green Harvest Organics</h2>
+                                                            <p class="profile-title">Organic Farming Specialist & Store Owner</p>
+                                                            <p class="profile-bio">
+                                                                Welcome to Green Harvest! I'm Maya, dedicated to providing the freshest organic vegetables and fruits direct from our family farm. Our journey started in 2015 with a small plot and has expanded to over 20 acres of certified organic farmland. Every product is grown with sustainable practices, harvested at peak ripeness, and delivered fresh to your doorstep.
+                                                            </p>
+                                                            <div class="profile-stats">
+                                                                <div class="stat">
+                                                                    <div class="stat-number">287</div>
+                                                                    <div class="stat-label">Products</div>
+                                                                </div>
+                                                                <div class="stat">
+                                                                    <div class="stat-number">4.8</div>
+                                                                    <div class="stat-label">Rating</div>
+                                                                </div>
+                                                                <div class="stat">
+                                                                    <div class="stat-number">8,342</div>
+                                                                    <div class="stat-label">Sales</div>
+                                                                </div>
+                                                                <div class="stat">
+                                                                    <div class="stat-number">99%</div>
+                                                                    <div class="stat-label">Organic</div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="profile-contact">
+                                                                <div class="contact-item">
+                                                                    <span class="contact-icon">📍</span>
+                                                                    <span>45 Harvest Lane, Greenville, CA 95618</span>
+                                                                </div>
+                                                                <div class="contact-item">
+                                                                    <span class="contact-icon">📱</span>
+                                                                    <span>(555) 789-4563</span>
+                                                                </div>
+                                                                <div class="contact-item">
+                                                                    <span class="contact-icon">✉️</span>
+                                                                    <span>maya@greenharvest.com</span>
+                                                                </div>
+                                                                <div class="contact-item">
+                                                                    <span class="contact-icon">🌐</span>
+                                                                    <span>www.greenharvest.com</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+
+                                                    <!-- Featured Products -->
+                                                    <section class="products-section">
+                                                        <h2 class="section-title">Featured Products</h2>
+                                                        <div class="products-grid">
+                                                            <!-- Product 1 -->
+                                                            <div class="product-card">
+                                                                <div class="product-image">
+                                                                    <span class="hot-badge">HOT</span>
+                                                                    <img src="/api/placeholder/300/300" alt="Organic Vegetable Box">
+                                                                </div>
+                                                                <div class="product-info">
+                                                                    <h3 class="product-name">Organic Vegetable Box</h3>
+                                                                    <p class="product-category">Weekly Produce</p>
+                                                                    <p class="product-price">$29.99</p>
+                                                                    <div class="product-rating">
+                                                                        <span class="stars">★★★★★</span>
+                                                                        <span class="rating-count">(68 reviews)</span>
+                                                                    </div>
+                                                                    <button class="product-btn">View Details</button>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Product 2 -->
+                                                            <div class="product-card">
+                                                                <div class="product-image">
+                                                                    <img src="/api/placeholder/300/300" alt="Seasonal Fruit Collection">
+                                                                </div>
+                                                                <div class="product-info">
+                                                                    <h3 class="product-name">Seasonal Fruit Collection</h3>
+                                                                    <p class="product-category">Fruits</p>
+                                                                    <p class="product-price">$24.50</p>
+                                                                    <div class="product-rating">
+                                                                        <span class="stars">★★★★☆</span>
+                                                                        <span class="rating-count">(42 reviews)</span>
+                                                                    </div>
+                                                                    <button class="product-btn">View Details</button>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Product 3 -->
+                                                            <div class="product-card">
+                                                                <div class="product-image">
+                                                                    <img src="/api/placeholder/300/300" alt="Organic Herb Set">
+                                                                </div>
+                                                                <div class="product-info">
+                                                                    <h3 class="product-name">Organic Herb Set</h3>
+                                                                    <p class="product-category">Herbs & Spices</p>
+                                                                    <p class="product-price">$18.99</p>
+                                                                    <div class="product-rating">
+                                                                        <span class="stars">★★★★★</span>
+                                                                        <span class="rating-count">(37 reviews)</span>
+                                                                    </div>
+                                                                    <button class="product-btn">View Details</button>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Product 4 -->
+                                                            <div class="product-card">
+                                                                <div class="product-image">
+                                                                    <span class="hot-badge">HOT</span>
+                                                                    <img src="/api/placeholder/300/300" alt="Family Farm Box">
+                                                                </div>
+                                                                <div class="product-info">
+                                                                    <h3 class="product-name">Family Farm Box</h3>
+                                                                    <p class="product-category">Subscription</p>
+                                                                    <p class="product-price">$49.99</p>
+                                                                    <div class="product-rating">
+                                                                        <span class="stars">★★★★★</span>
+                                                                        <span class="rating-count">(94 reviews)</span>
+                                                                    </div>
+                                                                    <button class="product-btn">View Details</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+
+                                                    <!-- Shop Information -->
+                                                    <section class="shop-info">
+                                                        <h2 class="section-title">Shop Information</h2>
+                                                        <div class="shop-details">
+                                                            <div class="shop-detail">
+                                                                <h3>Farm Market Hours</h3>
+                                                                <div class="shop-hours">
+                                                                    <div class="day">
+                                                                        <span>Monday - Friday</span>
+                                                                        <span>8:00 AM - 6:00 PM</span>
+                                                                    </div>
+                                                                    <div class="day">
+                                                                        <span>Saturday</span>
+                                                                        <span>8:00 AM - 4:00 PM</span>
+                                                                    </div>
+                                                                    <div class="day">
+                                                                        <span>Sunday</span>
+                                                                        <span>9:00 AM - 2:00 PM</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="shop-detail">
+                                                                <h3>Shipping Policy</h3>
+                                                                <div class="policy-item">
+                                                                    <div class="policy-title">Local Delivery</div>
+                                                                    <p>Same-day delivery within 20 miles: $5.99</p>
+                                                                    <p>Next-day delivery up to 50 miles: $8.99</p>
+                                                                    <p>Free delivery on orders over $50</p>
+                                                                </div>
+                                                                <div class="policy-item">
+                                                                    <div class="policy-title">National Shipping</div>
+                                                                    <p>2-day cold-pack shipping: $14.99</p>
+                                                                    <p>Overnight express: $24.99</p>
+                                                                    <p>Available to all continental US states</p>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="shop-detail">
+                                                                <h3>Freshness Guarantee</h3>
+                                                                <div class="policy-item">
+                                                                    <p>All produce guaranteed fresh on arrival or your money back.</p>
+                                                                    <p>Report any quality issues within 24 hours of delivery.</p>
+                                                                    <p>Replacements shipped with your next order or immediate refund.</p>
+                                                                    <p>All our products are certified 100% organic.</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+
+                                                    <!-- Customer Reviews -->
+                                                    <section class="reviews-section">
+                                                        <h2 class="section-title">Customer Reviews</h2>
+                                                        <div class="reviews-list">
+                                                            <!-- Review 1 -->
+                                                            <div class="review-card">
+                                                                <div class="review-header">
+                                                                    <div class="reviewer-avatar">
+                                                                        <img src="/api/placeholder/100/100" alt="Reviewer">
+                                                                    </div>
+                                                                    <div class="reviewer-info">
+                                                                        <h4 class="reviewer-name">Rachel K.</h4>
+                                                                        <p class="review-date">March 28, 2025</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="review-rating">★★★★★</div>
+                                                                <p class="review-content">
+                                                                    My family has been subscribing to the weekly vegetable box for 3 months now and we're absolutely loving it! The produce is always incredibly fresh and flavorful. I appreciate knowing exactly where our food comes from and supporting sustainable farming practices. Maya is also wonderful about accommodating our preferences.
+                                                                </p>
+                                                            </div>
+
+                                                            <!-- Review 2 -->
+                                                            <div class="review-card">
+                                                                <div class="review-header">
+                                                                    <div class="reviewer-avatar">
+                                                                        <img src="/api/placeholder/100/100" alt="Reviewer">
+                                                                    </div>
+                                                                    <div class="reviewer-info">
+                                                                        <h4 class="reviewer-name">David L.</h4>
+                                                                        <p class="review-date">February 15, 2025</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="review-rating">★★★★☆</div>
+                                                                <p class="review-content">
+                                                                    The quality of Green Harvest's produce is exceptional. Everything in my order was perfectly ripe and delicious. The only reason for 4 stars instead of 5 is that delivery was a bit delayed, but Maya was very communicative about it and offered a discount on my next order. Will definitely continue shopping here!
+                                                                </p>
+                                                            </div>
+
+                                                            <!-- Review 3 -->
+                                                            <div class="review-card">
+                                                                <div class="review-header">
+                                                                    <div class="reviewer-avatar">
+                                                                        <img src="/api/placeholder/100/100" alt="Reviewer">
+                                                                    </div>
+                                                                    <div class="reviewer-info">
+                                                                        <h4 class="reviewer-name">Priya M.</h4>
+                                                                        <p class="review-date">January 22, 2025</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="review-rating">★★★★★</div>
+                                                                <p class="review-content">
+                                                                    I can't say enough good things about Green Harvest! The herb set has transformed my cooking. Everything arrives beautifully packaged and the freshness is incomparable to anything I've found at grocery stores. I've visited the farm once and was impressed by their commitment to organic farming. Highly recommend!
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+                                                </div>
+                                                {% endblock %}
+
+                                                <!-- mobile menu start -->
+                                                <div class="header-bottom-area mobile">
+                                                    <div class="container">
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <div class="main-menu-area">
+                                                                    <div class="main-navigation navbar-expand-xl">
+                                                                        <div class="box-header menu-close">
+                                                                            <button class="close-box" type="button"><i class="ion-close-round"></i></button>
+                                                                        </div>
+                                                                        <!-- menu start -->
+                                                                        <div class="navbar-collapse" id="navbarContent01">
+                                                                            <div class="megamenu-content">
+                                                                                <div class="mainwrap">
+                                                                                    <ul class="main-menu">
+                                                                                        <li class="menu-link parent">
+                                                                                            <a href="index1.html" class="link-title">
+                                                                                                <span class="sp-link-title">Home</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <a href="#collapse-home1" data-bs-toggle="collapse" class="link-title link-title-lg">
+                                                                                                <span class="sp-link-title">Home</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <ul class="dropdown-submenu sub-menu collapse" id="collapse-home1">
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index1.html" class="submenu-link">Vegist home 01</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="https://spacingtech.com/html/vegist-final/vegist-rtl/index1.html" class="submenu-link">Vegist home 01 (RTL)</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="https://spacingtech.com/html/vegist-final/vegist-box/index1.html" class="submenu-link">Vegist home 01 (BOX)</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index2.html" class="submenu-link">Vegist home 02</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index3.html" class="submenu-link">Vegist home 03</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index4.html" class="submenu-link">Vegist home 04</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index5.html" class="submenu-link">Vegist home 05</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index6.html" class="submenu-link">Vegist home 06</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index7.html" class="submenu-link">Vegist home 07</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index8.html" class="submenu-link">Vegist home 08</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index9.html" class="submenu-link">Vegist home 09</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index10.html" class="submenu-link">Vegist home 10</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index11.html" class="submenu-link">Vegist home 11</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index12.html" class="submenu-link">Vegist home 12</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index13.html" class="submenu-link">Vegist home 13</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index14.html" class="submenu-link">Vegist home 14</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index15.html" class="submenu-link">Vegist home 15</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index16.html" class="submenu-link">Vegist home 16</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="index17.html" class="submenu-link">Vegist home 17</a>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                        <li class="menu-link parent">
+                                                                                            <a href="javascript:void(0)" class="link-title">
+                                                                                                <span class="sp-link-title">Shop</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <a href="#collapse-mega-menu1" data-bs-toggle="collapse" class="link-title link-title-lg">
+                                                                                                <span class="sp-link-title">Shop</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <ul class="dropdown-submenu mega-menu collapse" id="collapse-mega-menu1">
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Fresh food</h2>
+                                                                                                    <a href="#collapse-sub-mega-menu1" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Fresh food</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="collapse-sub-mega-menu1">
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fruit & nut</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Snack food</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Organics nut gifts</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Non dairy</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Mayonnaise</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Milk almond</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Mixedfruits</h2>
+                                                                                                    <a href="#collapse-fruits-menu1" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Mixedfruits</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="collapse-fruits-menu1">
+                                                                                                        <li class="supmenu-li"><a href="product.html">Oranges</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Coffee creamers</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Ghee beverages</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Ranch salad</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Hemp milk</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Nuts & seeds</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Bananas & plantains</h2>
+                                                                                                    <a href="#collapse-banana-menu1" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Bananas & plantains</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="collapse-banana-menu1">
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fresh gala</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fresh berries</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fruit & nut</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fifts mixed fruits</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Oranges</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Oranges</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Apples berries</h2>
+                                                                                                    <a href="#collapse-apple-menu1" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Apples berries</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="collapse-apple-menu1">
+                                                                                                        <li class="supmenu-li"><a href="product.html">Pears produce</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Bananas</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Natural grassbeab</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fresh green orange</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Fresh organic reachter</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product.html">Balckberry 100%organic</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                        <li class="menu-link parent">
+                                                                                            <a href="grid-list.html" class="link-title">
+                                                                                                <span class="sp-link-title">Collection</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <a href="#collapse-banner-menu1" data-bs-toggle="collapse" class="link-title link-title-lg">
+                                                                                                <span class="sp-link-title">Collection</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <ul class="dropdown-submenu banner-menu collapse" id="collapse-banner-menu1">
+                                                                                                <li class="menu-banner">
+                                                                                                    <a href="grid-list.html" class="menu-banner-img"><img src="image/menu-banner01.jpg" alt="menu-image" class="img-fluid"></a>
+                                                                                                    <a href="grid-list.html" class="menu-banner-title"><span>Bestseller</span></a>
+                                                                                                </li>
+                                                                                                <li class="menu-banner">
+                                                                                                    <a href="grid-list.html" class="menu-banner-img"><img src="image/menu-banner02.jpg" alt="menu-image" class="img-fluid"></a>
+                                                                                                    <a href="grid-list.html" class="menu-banner-title"><span>Special product</span></a>
+                                                                                                </li>
+                                                                                                <li class="menu-banner">
+                                                                                                    <a href="grid-list.html" class="menu-banner-img"><img src="image/menu-banner03.jpg" alt="mneu image" class="img-fluid"></a>
+                                                                                                    <a href="grid-list.html" class="menu-banner-title"><span>Featured product</span></a>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                        <li class="menu-link parent">
+                                                                                            <a href="javascript:void(0)" class="link-title">
+                                                                                                <span class="sp-link-title">Pages</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <a href="#collapse-page-menu1" data-bs-toggle="collapse" class="link-title link-title-lg">
+                                                                                                <span class="sp-link-title">Pages</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <ul class="dropdown-submenu sub-menu collapse" id="collapse-page-menu1">
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="about-us.html" class="submenu-link">About us</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="javascript:void(0)" class="g-l-link"><span>Account</span> <i class="fa fa-angle-right"></i></a>
+                                                                                                    <a href="#account-menu1" data-bs-toggle="collapse" class="sub-link"><span>Account</span> <i class="fa fa-angle-down"></i></a>
+                                                                                                    <ul class="collapse blog-style-1" id="account-menu1">
+                                                                                                        <li>
+                                                                                                            <a href="order-history.html" class="sub-style"><span>Order</span></a>
+                                                                                                            <a href="order-history.html" class="blog-sub-style"><span>Order</span></a>
+                                                                                                            <a href="profile.html" class="sub-style"><span>Profile</span></a>
+                                                                                                            <a href="profile.html" class="blog-sub-style"><span>Profile</span></a>
+                                                                                                            <a href="pro-addresses.html" class="sub-style"><span>Address</span></a>
+                                                                                                            <a href="pro-addresses.html" class="blog-sub-style"><span>Address</span></a>
+                                                                                                            <a href="pro-wishlist.html" class="sub-style"><span>Wishlist</span></a>
+                                                                                                            <a href="pro-wishlist.html" class="blog-sub-style"><span>Wishlist</span></a>
+                                                                                                            <a href="pro-tickets.html" class="sub-style"><span>My tickets</span></a>
+                                                                                                            <a href="pro-tickets.html" class="blog-sub-style"><span>My tickets</span></a>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="billing-info.html" class="submenu-link">Billing info</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="cancellation.html" class="submenu-link">Cancellation</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="cart.html" class="submenu-link">Cart page</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="coming-soon.html" class="submenu-link">Coming soon</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="faq%27s.html" class="submenu-link">Faq's</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="forgot-password.html" class="submenu-link">Forgot passowrd</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="order-complete.html" class="submenu-link">Order complete</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="tracking.html" class="submenu-link">Track page</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="contact.html" class="submenu-link">Contact us</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="payment-policy.html" class="submenu-link">Payment policy</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="privacy-policy.html" class="submenu-link">privacy policy</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="return-policy.html" class="submenu-link">Return policy</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="terms-conditions.html" class="submenu-link">Terms & conditions</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="wishlist.html" class="submenu-link">Wishlist</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="sitemap.html" class="submenu-link">Sitemap</a>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="fnf-page.html" class="submenu-link">4 not 4</a>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                        <li class="menu-link parent">
+                                                                                            <a href="javascript:void(0)" class="link-title">
+                                                                                                <span class="sp-link-title">Blogs</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <a href="#blog-style1" data-bs-toggle="collapse" class="link-title link-title-lg">
+                                                                                                <span class="sp-link-title">Blogs</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <ul class="dropdown-submenu sub-menu collapse" id="blog-style1">
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="javascript:void(0)" class="g-l-link"><span>Blog grid</span> <i class="fa fa-angle-right"></i></a>
+                                                                                                    <a href="#blog-style031" data-bs-toggle="collapse" class="sub-link"><span>Blog grid</span> <i class="fa fa-angle-down"></i></a>
+                                                                                                    <ul class="collapse blog-style-1" id="blog-style031">
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 1</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#grid-1" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 1</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="grid-1">
+                                                                                                                <li><a href="blog-style-1-3-grid.html">Blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-1-left-3-grid.html">Left blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-1-right-3-grid.html">Right blog 3 grid</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 2</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#grid-2" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 2</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="grid-2">
+                                                                                                                <li><a href="blog-style-2-3-grid.html">Blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-2-left-3-grid.html">Left blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-2-right-3-grid.html">Right blog 3 grid</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 3</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#grid-3" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 3</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="grid-3">
+                                                                                                                <li><a href="blog-style-3-grid.html">Blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-3-left-grid-blog.html">Left blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-3-right-grid-blog.html">Right blog 3 grid</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 4</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#grid-4" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 4</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="grid-4">
+                                                                                                                <li><a href="blog-style-5-3-grid.html">Blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-5-left-3-grid.html">Left blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-5-right-3-grid.html">Right blog 3 grid</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 5</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#grid-5" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 5</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="grid-5">
+                                                                                                                <li><a href="blog-style-6-3-grid.html">Blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-6-left-3-grid.html">Left blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-6-right-3-grid.html">Right blog 3 grid</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 6</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#grid-6" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 6</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="grid-6">
+                                                                                                                <li><a href="blog-style-7-3-grid.html">Blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-7-left-grid-blog.html">Left blog 3 grid</a></li>
+                                                                                                                <li><a href="blog-style-7-right-grid-blog.html">Right blog 3 grid</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="javascript:void(0)" class="g-l-link"><span>Blog list</span> <i class="fa fa-angle-right"></i></a>
+                                                                                                    <a href="#blog-style-01" data-bs-toggle="collapse" class="sub-link"><span>Blog list</span> <i class="fa fa-angle-down"></i></a>
+                                                                                                    <ul class="collapse blog-style-1" id="blog-style-01">
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 1</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-1a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 1</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-1a">
+                                                                                                                <li><a href="blog-style-1-list.html">Blog list</a></li>
+                                                                                                                <li><a href="blog-style-1-left-list.html">Left blog list</a></li>
+                                                                                                                <li><a href="blog-style-1-right-list.html">Right blog list</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 2</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-22a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 2</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-22a">
+                                                                                                                <li><a href="blog-style-2-list.html">Blog list</a></li>
+                                                                                                                <li><a href="blog-style-2-left-list.html">Left blog list</a></li>
+                                                                                                                <li><a href="blog-style-2-right-list.html">Right blog list</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 3</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-33a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 3</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-33a">
+                                                                                                                <li><a href="blog-style-3-list.html">Blog list</a></li>
+                                                                                                                <li><a href="blog-style-3-left-list-blog.html">Left blog list</a></li>
+                                                                                                                <li><a href="blog-style-3-right-list-blog.html">Right blog list</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 4</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-44a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 4</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-44a">
+                                                                                                                <li><a href="blog-style-5-list-blog.html">Blog list</a></li>
+                                                                                                                <li><a href="blog-style-5-left-list.html">Left blog list</a></li>
+                                                                                                                <li><a href="blog-style-5-right-list.html">Right blog list</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 5</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-55a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 5</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-55a">
+                                                                                                                <li><a href="blog-style-6-list-blog.html">Blog list</a></li>
+                                                                                                                <li><a href="blog-style-6-left-list-blog.html">Left blog list</a></li>
+                                                                                                                <li><a href="blog-style-6-right-list-blog.html">Right blog list</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog style 6</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-66a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog style 6</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-66a">
+                                                                                                                <li><a href="blog-style-7-list-blog.html">Blog list</a></li><!--list-->
+                                                                                                                <li><a href="blog-style-7-left-list-blog.html">Left blog list</a></li><!--list-->
+                                                                                                                <li><a href="blog-style-7-right-list-blog.html">Right blog list</a></li><!--list-->
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="javascript:void(0)" class="g-l-link"><span>Blog details</span> <i class="fa fa-angle-right"></i></a>
+                                                                                                    <a href="#blog-style-02" data-bs-toggle="collapse" class="sub-link"><span>Blog Details</span> <i class="fa fa-angle-down"></i></a>
+                                                                                                    <ul class="collapse blog-style-1 ex-width" id="blog-style-02">
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog details style 1</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list-11a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog details style 1</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list-11a">
+                                                                                                                <li><a href="blog-style-1-details.html">Blog details</a></li>
+                                                                                                                <li><a href="blog-style-1-left-details.html">Left blog details</a></li>
+                                                                                                                <li><a href="blog-style-1-right-details.html">Right blog details</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog details style 2</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list2a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog details style 2</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list2a">
+                                                                                                                <li><a href="blog-style-2-details.html">Blog details</a></li>
+                                                                                                                <li><a href="blog-style-2-left-details.html">Left blog details</a></li>
+                                                                                                                <li><a href="blog-style-2-right-details.html">Right blog details</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog details style 3</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list3a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog details style 3</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list3a">
+                                                                                                                <li><a href="blog-style-3-details.html">Blog details</a></li>
+                                                                                                                <li><a href="blog-style-3-left-blog-details.html">Left blog details</a></li>
+                                                                                                                <li><a href="blog-style-3-right-blog-details.html">Right blog details</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog details style 4</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list4a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog details style 4</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list4a">
+                                                                                                                <li><a href="blog-style-5-details.html">Blog details</a></li>
+                                                                                                                <li><a href="blog-style-5-left-details.html">Left blog details</a></li>
+                                                                                                                <li><a href="blog-style-5-right-details.html">Right blog details</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog details style 5</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list5a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog details style 5</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list5a">
+                                                                                                                <li><a href="blog-style-6-details.html">Blog details</a></li>
+                                                                                                                <li><a href="blog-style-6-left-details-blog.html">Left blog details</a></li>
+                                                                                                                <li><a href="blog-style-6-right-details-blog.html">Right blog details</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                        <li>
+                                                                                                            <a href="javascript:void(0)" class="sub-style"><span>Blog details style 6</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <a href="#list6a" data-bs-toggle="collapse" class="blog-sub-style"><span>Blog details style 6</span><i class="fa fa-angle-right"></i></a>
+                                                                                                            <ul class="grid-style collapse" id="list6a">
+                                                                                                                <li><a href="blog-style-7-details.html">Blog details</a></li>
+                                                                                                                <li><a href="blog-style-7-left-details.html">Left blog details</a></li>
+                                                                                                                <li><a href="blog-style-7-right-details.html">Right blog details</a></li>
+                                                                                                            </ul>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="submenu-li">
+                                                                                                    <a href="javascript:void(0)" class="g-l-link"><span>Center blog</span> <i class="fa fa-angle-right"></i></a>
+                                                                                                    <a href="#center-blog-1" data-bs-toggle="collapse" class="sub-link"><span>Center blog</span> <i class="fa fa-angle-down"></i></a>
+                                                                                                    <ul class="collapse blog-style-1" id="center-blog-1">
+                                                                                                        <li>
+                                                                                                            <a href="blog-style-1-center-blog.html" class="sub-style"><span>Blog style 1</span></a>
+                                                                                                            <a href="blog-style-1-center-blog.html" class="blog-sub-style"><span>Blog style 1</span></a>
+                                                                                                            <a href="blog-style-2-center-blog.html" class="sub-style"><span>Blog style 2</span></a>
+                                                                                                            <a href="blog-style-2-center-blog.html" class="blog-sub-style"><span>Blog style 2</span></a>
+                                                                                                            <a href="blog-style-3-center-blog.html" class="sub-style"><span>Blog style 3</span></a>
+                                                                                                            <a href="blog-style-3-center-blog.html" class="blog-sub-style"><span>Blog style 3</span></a>
+                                                                                                            <a href="blog-style-5-center-blog.html" class="sub-style"><span>Blog style 4</span></a>
+                                                                                                            <a href="blog-style-5-center-blog.html" class="blog-sub-style"><span>Blog style 4</span></a>
+                                                                                                            <a href="blog-style-6-center-blog.html" class="sub-style"><span>Blog style 5</span></a>
+                                                                                                            <a href="blog-style-6-center-blog.html" class="blog-sub-style"><span>Blog style 5</span></a>
+                                                                                                            <a href="blog-style-7-center-blog.html" class="sub-style"><span>Blog style 6</span></a>
+                                                                                                            <a href="blog-style-7-center-blog.html" class="blog-sub-style"><span>Blog style 6</span></a>
+                                                                                                        </li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                        <li class="menu-link parent">
+                                                                                            <a href="javascript:void(0)" class="link-title">
+                                                                                                <span class="sp-link-title">Feature</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <a href="#feature-1" data-bs-toggle="collapse" class="link-title link-title-lg">
+                                                                                                <span class="sp-link-title">Feature</span>
+                                                                                                <i class="fa fa-angle-down"></i>
+                                                                                            </a>
+                                                                                            <ul class="dropdown-submenu mega-menu collapse" id="feature-1">
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Header style</h2>
+                                                                                                    <a href="#feature-01" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Header style</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="feature-01">
+                                                                                                        <li class="supmenu-li"><a href="header-style-1.html">Header style 1</a></li>
+                                                                                                        <li class="supmenu-li"><a href="header-style-2.html">Header style 2</a></li>
+                                                                                                        <li class="supmenu-li"><a href="header-style-3.html">Header style 3</a></li>
+                                                                                                        <li class="supmenu-li"><a href="header-style-4.html">Header style 4</a></li>
+                                                                                                        <li class="supmenu-li"><a href="header-style-5.html">Header style 5</a></li>
+                                                                                                        <li class="supmenu-li"><a href="header-style-6.html">Header style 6</a></li>
+                                                                                                        <li class="supmenu-li"><a href="header-style-7.html">Header style 7</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Footer style</h2>
+                                                                                                    <a href="#feature-02" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Footer style</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="feature-02">
+                                                                                                        <li class="supmenu-li"><a href="footer-style-1.html">Footer style 1</a></li>
+                                                                                                        <li class="supmenu-li"><a href="footer-style-2.html">Footer style 2</a></li>
+                                                                                                        <li class="supmenu-li"><a href="footer-style-3.html">Footer style 3</a></li>
+                                                                                                        <li class="supmenu-li"><a href="footer-style-4.html">Footer style 4</a></li>
+                                                                                                        <li class="supmenu-li"><a href="footer-style-5.html">Footer style 5</a></li>
+                                                                                                        <li class="supmenu-li"><a href="footer-style-6.html">Footer style 6</a></li>
+                                                                                                        <li class="supmenu-li"><a href="footer-style-7.html">Footer style 7</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Product details</h2>
+                                                                                                    <a href="#feature-03" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Product details</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="feature-03">
+                                                                                                        <li class="supmenu-li"><a href="product.html">Product details style 1</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product-style-2.html">Product details style 2</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product-style-3.html">Product details style 3</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product-style-4.html">Product details style 4</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product-style-5.html">Product details style 5</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product-style-6.html">Product details style 6</a></li>
+                                                                                                        <li class="supmenu-li"><a href="product-style-7.html">Product details style 7</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                                <li class="megamenu-li parent">
+                                                                                                    <h2 class="sublink-title">Other style</h2>
+                                                                                                    <a href="#feature-04" data-bs-toggle="collapse" class="sublink-title sublink-title-lg">
+                                                                                                        <span>Other style</span>
+                                                                                                        <i class="fa fa-angle-down"></i>
+                                                                                                    </a>
+                                                                                                    <ul class="dropdown-supmenu collapse" id="feature-04">
+                                                                                                        <li class="supmenu-li"><a href="checkout-1.html">Checkout style 1</a></li>
+                                                                                                        <li class="supmenu-li"><a href="checkout-2.html">Checkout style 2</a></li>
+                                                                                                        <li class="supmenu-li"><a href="checkout-3.html">Checkout style 3</a></li>
+                                                                                                        <li class="supmenu-li"><a href="cart.html">Cart style 1</a></li>
+                                                                                                        <li class="supmenu-li"><a href="cart-2.html">Cart style 2</a></li>
+                                                                                                        <li class="supmenu-li"><a href="cart-3.html">Cart style 3</a></li>
+                                                                                                    </ul>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                        <li class="menu-link">
+                                                                                            <a href="javascript:void(0)" class="link-title">
+                                                                                                <span class="sp-link-title">Buy vegist <span class="hot">Hot</span></span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <!-- menu end -->
+                                                                        <div class="img-hotline">
+                                                                            <div class="image-line">
+                                                                                <a href="javascript:void(0)"><img src="image/icon_contact.png" class="img-fluid" alt="image-icon"></a>
+                                                                            </div>
+                                                                            <div class="image-content">
+                                                                                <span class="hot-l">Hotline:</span>
+                                                                                <span>0123 456 789</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- mobile menu end -->
+                                                <!-- breadcrumb start -->
+                                                <section class="about-breadcrumb">
+                                                    <div class="about-back section-tb-padding" style="background-image: url(image/clothing/cloth4.jpg)">
+                                                        <div class="container">
+                                                            <div class="row">
+                                                                <div class="col">
+                                                                    <div class="about-l">
+                                                                        <ul class="about-link">
+                                                                            <li class="go-home"><a href="index1.html">Home</a></li>
+                                                                            <li class="about-p"><span>Register</span></li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                                <!-- breadcrumb end -->
+                                                <!-- login start -->
+                                                <section class="section-tb-padding">
+                                                    <div class="container">
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <div class="register-area">
+                                                                    <div class="register-box">
+                                                                        <h1>Create account</h1>
+                                                                        <p>Please register below account detail</p>
+                                                                        <form method="POST" action="{% url 'register' %}">
+                                                                            {% csrf_token %}
+                                                                            <input type="text" name="name" placeholder="First name" required>
+                                                                            <input type="text" name="l-name" placeholder="Last name" required>
+                                                                            <input type="email" name="email" placeholder="Email address" required>
+                                                                            <input type="password" name="password" placeholder="Password" required>
+                                                                            <button type="submit" class="btn-style1">Create</button>
+                                                                        </form>
+                                                                    </div>
+                                                                    <div class="register-account">
+                                                                        <h4>Already an account holder?</h4>
+                                                                        <a href="login.html" class="ceate-a">Log in</a>
+                                                                        <div class="register-info">
+                                                                            <a href="terms-conditions.html" class="terms-link"><span>*</span> Terms & conditions.</a>
+                                                                            <p>Your privacy and security are important to us. For more information on how we use your data read our <a href="privacy-policy.html">privacy policy</a></p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                                <!-- login end -->
+                                                <!-- footer start -->
+                                                <section class="footer-one section-tb-padding">
+                                                    <div class="container">
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <div class="footer-service section-b-padding">
+                                                                    <ul class="service-ul">
+                                                                        <li class="service-li">
+                                                                            <a href="javascript:void(0)"><i class="fa fa-truck"></i></a>
+                                                                            <span>Free delivery</span>
+                                                                        </li>
+                                                                        <li class="service-li">
+                                                                            <a href="javascript:void(0)"><i class="fa fa-rupee"></i></a>
+                                                                            <span>Cash on delivery</span>
+                                                                        </li>
+                                                                        <li class="service-li">
+                                                                            <a href="javascript:void(0)"><i class="fa fa-refresh"></i></a>
+                                                                            <span>30 Days returns</span>
+                                                                        </li>
+                                                                        <li class="service-li">
+                                                                            <a href="javascript:void(0)"><i class="fa fa-headphones"></i></a>
+                                                                            <span>Online support</span>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="f-logo">
+                                                                    <ul class="footer-ul">
+                                                                        <li class="footer-li footer-logo">
+                                                                            <a href="index1.html">
+                                                                                <img class="img-fluid" src="image/logo1.png" alt="">
+                                                                            </a>
+                                                                        </li>
+                                                                        <li class="footer-li footer-address">
+                                                                            <ul class="f-ul-li-ul">
+                                                                                <li class="footer-icon">
+                                                                                    <i class="ion-ios-location"></i>
+                                                                                </li>
+                                                                                <li class="footer-info">
+                                                                                    <h6>Address</h6>
+                                                                                    <span>
+                                                                                        401 Broadway 24th floor
+                                                                                    </span>
+                                                                                    <span>Near ant mall cross road</span>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                        <li class="footer-li footer-contact">
+                                                                            <ul class="f-ul-li-ul">
+                                                                                <li class="footer-icon">
+                                                                                    <i class="ion-ios-telephone"></i>
+                                                                                </li>
+                                                                                <li class="footer-info">
+                                                                                    <h6>Contact</h6>
+                                                                                    <a href="tel:1-800-222-000">Phone: 1-800-222-000</a>
+                                                                                    <a href="mailto:demo@demo.com">Email: demo@demo.com</a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                        <li class="footer-li footer-address">
+                                                                            <ul class="f-ul-li-ul">
+                                                                                <li class="footer-icon">
+                                                                                    <i class="ion-ios-help"></i>
+                                                                                </li>
+                                                                                <li class="footer-info">
+                                                                                    <h6>Help</h6>
+                                                                                    <span>Lorem ipsum is simply</span>
+                                                                                    <span>Dummy the printing</span>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="footer-bottom section-t-padding">
+                                                                    <div class="footer-link" id="footer-accordian">
+                                                                        <div class="f-link">
+                                                                            <h2 class="h-footer">Top categories</h2>
+                                                                            <a href="#t-cate" data-bs-toggle="collapse" class="h-footer">
+                                                                                <span>Top categories</span>
+                                                                                <i class="fa fa-angle-down"></i>
+                                                                            </a>
+                                                                            <ul class="f-link-ul collapse" id="t-cate" data-bs-parent="#footer-accordian">
+                                                                                <li class="f-link-ul-li"><a href="grid-list.html">Fruits</a></li>
+                                                                                <li class="f-link-ul-li"><a href="grid-list.html">Fast foods</a></li>
+                                                                                <li class="f-link-ul-li"><a href="grid-list.html">Vegetable</a></li>
+                                                                                <li class="f-link-ul-li"><a href="grid-list.html">Salads</a></li>
+                                                                                <li class="f-link-ul-li"><a href="grid-list.html">Bestseller</a></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                        <div class="f-link">
+                                                                            <h2 class="h-footer">Services</h2>
+                                                                            <a href="#services" data-bs-toggle="collapse" class="h-footer">
+                                                                                <span>Services</span>
+                                                                                <i class="fa fa-angle-down"></i>
+                                                                            </a>
+                                                                            <ul class="f-link-ul collapse" id="services" data-bs-parent="#footer-accordian">
+                                                                                <li class="f-link-ul-li"><a href="about-us.html">About vegist</a></li>
+                                                                                <li class="f-link-ul-li"><a href="faq%27s.html">Faq's</a></li>
+                                                                                <li class="f-link-ul-li"><a href="contact.html">Contact us</a></li>
+                                                                                <li class="f-link-ul-li"><a href="blog-style-1-3-grid.html">News</a></li>
+                                                                                <li class="f-link-ul-li"><a href="sitemap.html">Sitemap</a></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                        <div class="f-link">
+                                                                            <h2 class="h-footer">Privacy & terms</h2>
+                                                                            <a href="#privacy" data-bs-toggle="collapse" class="h-footer">
+                                                                                <span>Privacy & terms</span>
+                                                                                <i class="fa fa-angle-down"></i>
+                                                                            </a>
+                                                                            <ul class="f-link-ul collapse" id="privacy" data-bs-parent="#footer-accordian">
+                                                                                <li class="f-link-ul-li"><a href="payment-policy.html">Payment policy</a></li>
+                                                                                <li class="f-link-ul-li"><a href="privacy-policy.html">Privacy policy</a></li>
+                                                                                <li class="f-link-ul-li"><a href="return-policy.html">Return policy</a></li>
+                                                                                <li class="f-link-ul-li"><a href="shipping-policy.html">Shipping policy</a></li>
+                                                                                <li class="f-link-ul-li"><a href="terms-conditions.html">Terms & conditions</a></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                        <div class="f-link">
+                                                                            <h2 class="h-footer">My account</h2>
+                                                                            <a href="#account" data-bs-toggle="collapse" class="h-footer">
+                                                                                <span>My account</span>
+                                                                                <i class="fa fa-angle-down"></i>
+                                                                            </a>
+                                                                            <ul class="f-link-ul collapse" id="account" data-bs-parent="#footer-accordian">
+                                                                                <li class="f-link-ul-li"><a href="account.html">My account</a></li>
+                                                                                <li class="f-link-ul-li"><a href="cart.html">My cart</a></li>
+                                                                                <li class="f-link-ul-li"><a href="tracking.html">Order history</a></li>
+                                                                                <li class="f-link-ul-li"><a href="wishlist.html">My wishlist</a></li>
+                                                                                <li class="f-link-ul-li"><a href="addresses.html">My address</a></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                                <!-- footer end -->
+                                                <!-- footer copyright start -->
+                                                <section class="footer-copyright">
+                                                    <div class="container">
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <ul class="f-bottom">
+                                                                    <li class="f-c f-copyright">
+                                                                        <p>Copyright <i class="fa fa-copyright"></i> 2024 spacingtech</p>
+                                                                    </li>
+                                                                    <li class="f-c f-social">
+                                                                        <a href="https://www.whatsapp.com/" class="f-icn-link"><i class="fa fa-whatsapp"></i></a>
+                                                                        <a href="https://www.facebook.com/" class="f-icn-link"><i class="fa fa-facebook-f"></i></a>
+                                                                        <a href="https://twitter.com/" class="f-icn-link"><i class="fa fa-twitter"></i></a>
+                                                                        <a href="https://www.instagram.com/" class="f-icn-link"><i class="fa fa-instagram"></i></a>
+                                                                        <a href="https://www.pinterest.com/" class="f-icn-link"><i class="fa fa-pinterest-p"></i></a>
+                                                                        <a href="https://www.youtube.com/" class="f-icn-link"><i class="fa fa-youtube"></i></a>
+                                                                    </li>
+                                                                    <li class="f-c f-payment">
+                                                                        <a href="checkout-1.html"><img src="image/payment.png" class="img-fluid" alt="payment image"></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                                <!-- footer copyright end -->
+                                                <!-- back to top start -->
+                                                <a href="javascript:void(0)" class="scroll" id="top">
+                                                    <span><i class="fa fa-angle-double-up"></i></span>
+                                                </a>
+                                                <!-- back to top end -->
+                                                <div class="mm-fullscreen-bg"></div>
+                                                <!-- jquery -->
+                                                <script src="{% static 'js/modernizr-2.8.3.min.js' %}"></script>
+                                                <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+                                                <!-- bootstrap -->
+                                                <script src="{% static 'js/bootstrap.min.js' %}"></script>
+                                                <!-- popper -->
+                                                <script src="{% static 'js/popper.min.js' %}"></script>
+                                                <!-- fontawesome -->
+                                                <script src="{% static 'js/fontawesome.min.js' %}"></script>
+                                                <!-- owl carousal -->
+                                                <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+                                                <!-- swiper -->
+                                                <script src="{% static 'js/swiper.min.js' %}"></script>
+                                                <!-- custom -->
+                                                <script src="{% static 'js/custom.js' %}"></script>
+</body>
+
+<!-- Mirrored from spacingtech.com/html/vegist-final/vegist/register.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 18 Mar 2025 12:02:46 GMT -->
+</html>

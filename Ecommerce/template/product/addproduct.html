@@ -1,0 +1,203 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+
+<!-- add product -->
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)"><img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid"></a>
+                            </div>
+                            <div class="order-name">
+                                <h4>Andrew louise</h4>
+                                <span>Joined april 06, 2021</span>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href="{% url 'order_history_seller' %}"><span>Orders</span> <span class="pro-count">5</span></a></li>
+                                <li class="profile-li"><a href="">Profile</a></li>
+                                {% if edit %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}">Add Product</a></li>
+                                {% else %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}" class="active">Add Product</a></li>
+                                {% endif %}
+                                <li class="profile-li"><a href="{% url 'view_product_seller' %}">View Products</a></li>
+                                <li class="profile-li"><a href="{% url 'wishlist_display' %}"><span>Wishlist</span> <span class="pro-count">3</span></a></li>
+                                <li class="profile-li"><a href="{% url 'seller_ticketing' %}"><span>My tickets</span> <span class="pro-count">4</span></a></li>
+                                <li class="profile-li"><a href="{% url 'contact_ticket_list' %}"><span>User tickets</span> <span class="pro-count">4</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!---->
+                    <div class="profile-wishlist">
+
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="pro-add-title">
+                                {% if edit %}
+                                <h4>Edit Product</h4>
+                                {% else %}
+                                <h4>Add Product</h4>
+                                {% endif %}
+                            </div>
+                            <ul class="row add-label-input mt-2">
+                                <li class="col-12">
+                                    <label>Product Name*</label>
+                                    {{form.product_name}}
+                                </li>
+
+                            </ul>
+                            {% if edit %}
+                            <ul class="row add-label-input">
+        <li class="col-12">
+            <label>Product Description*</label>
+            {{form.product_description}}
+        </li>
+
+
+    </ul>
+                            {% endif %}
+                            <ul class=" row add-label-input">
+                                <li class="col-12">
+                                    <label>Available Colour *</label>
+                                    {{form.product_colour}}
+                                </li>
+                                {% if not edit %}
+                                <li class="col-12">
+                                    <label>Available Size* with unit , if more than one use comma </label><br />
+                                    <input type="text" name="avail_size" placeholder="Ex: 'XL,S' " required />
+                                </li>
+                                {% endif %}
+                            </ul>
+
+                            <ul class="row add-label-input">
+                                <li class="col-md-6 col-12">
+                                    <label>Product Material/Ingredients*</label>
+                                    {{form.product_material}}
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Product Net Quantity/piece *</label>
+                                    {{form.product_net_quantity}}
+                                </li>
+                            </ul>
+                            <ul class=" row add-label-input">
+
+                                <li class="col-md-6 col-12">
+                                    <label>Product Category</label>
+                                    {{form.product_category}}
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Product Type</label>
+                                    {{form.product_type}}
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input">
+                                <li class="col-md-6 col-12">
+                                    <label>Breadth of Product/piece</label>
+                                    {{form.product_breadth}}
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Length of Product/piece</label>
+                                    {{form.product_length}}
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input">
+                                <li class="col-md-6 col-12">
+                                    <label>Height of Product/piece</label>
+                                    {{form.product_height}}
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Weight of Product/piece</label>
+                                    {{form.product_weight}}
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input">
+                                <li class="col-md-6 col-12">
+                                    <label>Packer info</label>
+                                    {{form.product_packer_info}}
+                                </li>
+                                <li class="col-md-6 col-12">
+                                    <label>Manufacturer info</label>
+                                    {{form.product_manufacturer_info}}
+                                </li>
+                            </ul>
+
+                            <ul class="row add-label-input">
+                                <li class="col-12">
+                                    <label>Importer info</label>
+                                    {{form.product_importer_info}}
+                                </li>
+                            </ul>
+                            <ul class="row add-label-input">
+
+                                <li class="col-md-6 col-12">
+                                    <label>Country of Origin</label>
+                                    {{form.product_country_of_origin}}
+                                </li>
+
+                            </ul>
+
+                            <ul class="row add-label-input">
+                                {% if edit %}
+                                <li class="col-12">
+                                    <label>Product Image*</label><br />
+                                    <input type="file" name="product_image" class="form_control" accept="image/*" />
+                                </li>
+                                {% else %}
+                                <li class="col-12">
+                                    <label>Product Image*</label><br />
+                                    <input type="file" name="product_image" class="form_control" accept="image/*" required />
+                                </li>
+                                {% endif %}
+                            </ul>
+                            <ul class="row add-label-input my-2">
+
+                                <li class=" col-12">
+                                    <input type="checkbox" id="agree" name="agreermbg">
+                                    <label for="agree">Remove Background of the Image</label>
+                                </li>
+
+                            </ul>
+                            <ul class="pro-submit my-2">
+                                {% if edit %}
+                                <li>
+                                    <input type="submit" class="btn btn-style1" value="Edit Product" />
+                                </li>
+                                {% else %}
+                                <li>
+                                    <input type="submit" class="btn btn-style1" value="Add Product" />
+                                </li>
+                                {% endif %}
+
+                            </ul>
+                        </form>
+                    </div>
+                    <!---->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--end-->
+<!-- order history start -->
+<!-- order history end -->
+{% endblock %}

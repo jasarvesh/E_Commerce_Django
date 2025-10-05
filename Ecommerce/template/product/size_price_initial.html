@@ -1,0 +1,125 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro">
+                            <div class="pro-img">
+                                <a href="javascript:void(0)"><img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid"></a>
+                            </div>
+                            <div class="order-name">
+                                <h4>Andrew louise</h4>
+                                <span>Joined april 06, 2021</span>
+                            </div>
+                        </div>
+                        <div class="order-his-page">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href=""><span>Orders</span> <span class="pro-count">5</span></a></li>
+                                <li class="profile-li"><a href="">Profile</a></li>
+                                {% if edit %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}">Add Product</a></li>
+                                {% else %}
+                                <li class="profile-li"><a href="{% url 'add_product' %}" class="active">Add Product</a></li>
+                                {% endif %}
+                                <li class="profile-li"><a href="{% url 'view_product_seller' %}">View Products</a></li>
+                                <li class="profile-li"><a href="{% url 'wishlist_display' %}"><span>Wishlist</span> <span class="pro-count">3</span></a></li>
+                                <li class="profile-li"><a href=""><span>My tickets</span> <span class="pro-count">4</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!---->
+                    <div class="profile-wishlist">
+                        {% if edit %}
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="pro-add-title">
+                                <h4>Edit Price and Stock Details for Product</h4>
+
+                            </div>
+                            {% for entry in product %}
+                            <h5>Edit Price and Stock Details for {{entry.product_size}}</h5>
+                            <ul class="row add-label-input">
+                                <li class="col-md-4 col-12">
+                                    <label>Price*</label>
+                                    <input type="number" name="price{{entry.product_size}}" value="{{entry.product_price}}" required />
+                                </li>
+                                <li class="col-md-4 col-12">
+                                    <label>Discount Percentage*</label>
+                                    <input type="number" name="dis_per{{entry.product_size}}" value="{{entry.product_discount_percentage}}" required placeholder="if not enter 0" />
+                                </li>
+                                <li class="col-md-4 col-12">
+                                    <label>Available Stock*</label>
+                                    <input type="number" name="avail_stock{{entry.product_size}}" value="{{entry.product_stock}}" required />
+                                </li>
+
+                            </ul>
+                            {% endfor %}
+                            <ul class="pro-submit my-2">
+
+                                <li>
+                                    <input type="submit" class="btn btn-style1" value="Edit Product" />
+                                </li>
+
+
+                            </ul>
+                        </form>
+                        {% else %}
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="pro-add-title">
+                                <h4>Price and Stock Details for Product</h4>
+
+                            </div>
+                            {% for entry in product %}
+                            <h5>Price and Stock Details for {{entry.product_size}}</h5>
+                            <ul class="row add-label-input">
+                                <li class="col-md-4 col-12">
+                                    <label>Price*</label>
+                                    <input type="number" name="price{{entry.product_size}}" required />
+                                </li>
+                                <li class="col-md-4 col-12">
+                                    <label>Discount Percentage*</label>
+                                    <input type="number" name="dis_per{{entry.product_size}}" required placeholder="if not enter 0" />
+                                </li>
+                                <li class="col-md-4 col-12">
+                                    <label>Available Stock*</label>
+                                    <input type="number" name="avail_stock{{entry.product_size}}" required />
+                                </li>
+
+                            </ul>
+                            {% endfor %}
+                            <ul class="pro-submit my-2">
+
+                                <li>
+                                    <input type="submit" class="btn btn-style1" value="Add Product" />
+                                </li>
+
+
+                            </ul>
+                        </form>
+                        {% endif %}
+                    </div>
+                    <!---->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}  

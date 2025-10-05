@@ -1,0 +1,88 @@
+{% extends 'layout_main.html' %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/userticket.css' %}" />
+
+<div class="body-container">
+    <div class="container">
+        <!-- Form Section -->
+        <div id="wrapper">
+            <div id="page" class="market-page" style="margin:20px;padding:20px;">
+                <div class="btn-canvas active">
+                    <div class="canvas">
+                        <span></span>
+                    </div>
+                </div>
+                <div class="flat-tabs">
+                    <div class="content-tabs">
+                        <div id="create" class="tabcontent active">
+                            <div class="wrapper-content-create">
+                                <div class="heading-section">
+                                    <h2 class="tf-title ">Contact Us</h2>
+                                </div>
+                                <div class="widget-tabs relative">
+                                    <div class="widget-content-tab">
+                                        <div class="widget-content-inner upload active">
+                                            <div class="wrap-content w-full">
+                                                <form id="contactform" class="contact-form" action="{% url 'user_contact_ticketing' %}" method="POST">
+                                                    {% csrf_token %}
+                                                    <!-- First Row -->
+                                                    <div class="flex gap30">
+                                                        <fieldset class="full-name">
+                                                            <label>Full Name *</label>
+                                                            <input type="text" name="full_name" placeholder="Your Name" required />
+                                                        </fieldset>
+                                                        <fieldset class="email-address">
+                                                            <label>Email Address *</label>
+                                                            <input type="email" name="email" placeholder="your@email.com" required />
+                                                        </fieldset>
+                                                    </div>
+
+                                                    <!-- Second Row -->
+                                                    <div class="flex gap30">
+                                                        <fieldset class="subject">
+                                                            <label>Subject *</label>
+                                                            <input type="text" name="subject" placeholder="Short summary of your issue" required />
+                                                        </fieldset>
+                                                        <fieldset class="category">
+                                                            <label>Category *</label>
+                                                            <select name="category" required>
+                                                                <option value="" disabled selected>Select Category</option>
+                                                                <option value="technical_support">Technical Support</option>
+                                                                <option value="billing">Billing</option>
+                                                                <option value="sales">Sales</option>
+                                                                <option value="feedback">Feedback</option>
+                                                                <option value="general_inquiry">General Inquiry</option>
+                                                            </select>
+                                                        </fieldset>
+                                                    </div>
+
+                                                    <!-- Third Row -->
+                                                    <fieldset class="message">
+                                                        <label>Message *</label>
+                                                        <textarea name="message" rows="5" placeholder="Write your detailed message here..." required></textarea>
+                                                    </fieldset>
+
+                                                    <!-- Submit Button -->
+                                                    <div class="btn-submit flex gap30 justify-center">
+                                                        <button class="tf-button style-1 h50 w320" type="submit">
+                                                            Submit <i class="icon-arrow-up-right2"></i>
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

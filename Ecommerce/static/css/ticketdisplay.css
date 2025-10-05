@@ -1,0 +1,68 @@
+/* Table Section */
+.table-container {
+    margin-top: 40px;
+    margin-bottom: 30px; /* Added margin below the table */
+}
+
+.table-header {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    margin-left: 50px; /* Added margin to the right */
+    color: #333;
+}
+
+.todo-table {
+    width: 80%; /* Reduced the width to make the table smaller */
+    margin: 0 auto; /* Center the table */
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+    .todo-table th,
+    .todo-table td {
+        padding: 12px 16px; /* Reduced padding for smaller size */
+        text-align: left;
+    }
+
+    .todo-table thead {
+        background-color: #f0f0f0;
+    }
+
+    .todo-table th {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .todo-table tbody tr {
+        border-top: 1px solid #eee;
+    }
+
+        .todo-table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+    .todo-table td {
+        color: #333;
+    }
+
+.text-center {
+    text-align: center;
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .btn-delete:hover {
+        background-color: #c0392b;
+    }

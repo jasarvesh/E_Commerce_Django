@@ -1,0 +1,228 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+<!-- breadcrumb start -->
+<section class="about-breadcrumb">
+    <div class="about-back section-tb-padding" style="background-image: url({% static '/image/clothing/cloth4.jpg' %})">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="about-l">
+                        <ul class="about-link">
+                            <li class="go-home"><a href="">Home</a></li>
+                            <li class="about-p"><span>Order Details</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb end -->
+<!-- Order complete start -->
+<section class="section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="track-area">
+                    <div class="track-price">
+                        <ul class="track-order">
+                            <li>
+                                <h4>Your order id is: {{product.order_id}}</h4>
+                            </li>
+                            <li><span class="track-status">Status:</span> {{product.order_status}}</li>
+                            <li><span class="track-status">Expected Delivery:</span> {{product.expected_delivery}}</li>
+                        </ul>
+                    </div>
+                    <div class="track-main">
+                        {% if product.order_status == 'Delivered' %}
+                        <div class="track">
+                            <div class="step active">
+                                <span class="icon"><i class="fa fa-check"></i></span>
+                                <span class="text">Order confirmed</span>
+                            </div>
+                            <div class="step active">
+                                <span class="icon"><i class="fa fa-user"></i></span>
+                                <span class="text">Picked by courier</span>
+                            </div>
+                            <div class="step active">
+                                <span class="icon"><i class="fa fa-truck"></i></span>
+                                <span class="text"> On the way </span>
+                            </div>
+                            <div class="step active">
+                                <span class="icon">
+                                    <i class="fa fa-archive"></i>
+                                </span> <span class="text">Delivered</span>
+                            </div>
+                        </div>
+                        {% elif product.order_status == 'Cancelled' %}
+                        
+                            <div class="step active">
+                                <span class="icon"><i class="fa fa-check"></i></span>
+                                <span class="text">Order cancelled</span>
+                          
+
+                        </div>
+                        {% else %}
+                        <div class="track">
+                            <div class="step active">
+                                <span class="icon"><i class="fa fa-check"></i></span>
+                                <span class="text">Order confirmed</span>
+                            </div>
+                            <div class="step">
+                                <span class="icon"><i class="fa fa-user"></i></span>
+                                <span class="text">Picked by courier</span>
+                            </div>
+                            <div class="step">
+                                <span class="icon"><i class="fa fa-truck"></i></span>
+                                <span class="text"> On the way </span>
+                            </div>
+                            <div class="step">
+                                <span class="icon">
+                                    <i class="fa fa-archive"></i>
+                                </span> <span class="text">Ready for pickup</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Order complete end -->
+<!-- checkout page start -->
+<section class="section-b-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="checkout-area">
+                  
+                    <div class="billing-area pt-3">
+
+                        <h2>Delivery to</h2>
+                        <div class="billing-form">
+                            <ul class="billing-ul">
+                                <li class="billing-li">
+                                    <label>Name:</label>
+                                    {{product.receiver_name}}
+                                </li>
+                            </ul>
+                            <ul class="billing-ul">
+                                <li class="billing-li">
+                                    <label>Address :</label>
+                                    {{ product.add_line1 }}, {{ product.landmark }}, {{ product.city }}, {{ product.state }}, {{ product.country }} , {{ product.pincode }}
+                                </li>
+                            </ul>
+                            <ul class="billing-ul input-2">
+                                <li class="billing-li">
+                                    <label>Email address</label>
+                                    {{product.receiver_email}}
+                                </li>
+                                <li class="billing-li">
+                                    <label>Phone number</label>
+                                    {{product.receiver_number}}
+                                </li>
+                            </ul>
+                            <ul class="billing-ul">
+                                <li class="billing-li">
+                                    <label>Payment Mode</label>
+                                    {{product.payment_mode}}
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="order-area">
+                        <div class="check-pro">
+                            <h2>Order id: ({{product.order_id}})</h2>
+                            <ul class="check-ul">
+                                <!---->
+
+                                <li>
+                                    <div class="check-pro-img">
+                                        <a href=""><img src="data:image/jpeg;base64,{{product.product_image1}}" class="img-fluid" alt="image"></a>
+                                    </div>
+                                    <div class="check-content">
+                                        <a href="">{{product.product_name}}</a>
+                                        <span class="check-code-blod">Product code: <span>{{product.product_id}}</span></span>
+                                        <span class="check-price">{{product.order_price}} &#8377;</span>
+                                        {% if product.order_status == 'Delivered' %}
+                                        <a href="{% url 'cancel_order' product.id %}">Return Order</a>
+                                        {% elif product.order_status == 'Cancelled' %}
+                                        <span class="pro-shop"><span class="size">Order Status:</span><span style="color: red;">{{entry.order_status}}</span></span><br />
+                                        {% else %}
+                                        <a href="{% url 'cancel_order' product.id %}">Cancel Order</a>
+                                        {% endif %}
+                                    </div>
+                                </li>
+
+                                <!---->
+                            </ul>
+                        </div>
+                        {% comment %}
+                        <h2>Your order</h2>
+                        <ul class="order-history">
+
+                            <li class="order-details">
+                                <span>Product:</span>
+                                <span>Total</span>
+                            </li>
+
+                            {% for entry in product %}
+                            <li class="order-details">
+                                <span>{{entry.product_name}} :</span>
+                                <span>{{entry.product_final_price}} &#8377;</span>
+                            </li>
+                            {% endfor %}
+
+                            <li class="order-details">
+                                <span>Total:</span>
+                                <span>{{price.total_price}} &#8377;</span>
+                            </li>
+                        </ul>
+                        {% endcomment %}
+                        <!--
+                                               <form>
+                            <ul class="order-form">
+                                <li>
+                                    <input type="checkbox" name="--">
+                                    <label>Direct bank transfer</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" name="--">
+                                    <label>Cheque payment</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" name="--">
+                                    <label>Paypal</label>
+                                </li>
+                                <li class="pay-icon">
+                                    <a href="javascript:void(0)"><i class="fa fa-credit-card"></i></a>
+                                    <a href="javascript:void(0)"><i class="fa fa-cc-visa"></i></a>
+                                    <a href="javascript:void(0)"><i class="fa fa-cc-paypal"></i></a>
+                                    <a href="javascript:void(0)"><i class="fa fa-cc-mastercard"></i></a>
+                                </li>
+                            </ul>
+                        </form>
+                                              -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- checkout page end -->
+{% endblock %}

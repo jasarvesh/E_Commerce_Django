@@ -1,0 +1,75 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+
+<section class="order-histry-area section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="order-history">
+                    <div class="profile">
+                        <div class="order-pro d-flex align-items-center mb-3">
+                            <div class="pro-img me-3">
+                                <img src="{% static 'image/user-ava.jpg' %}" alt="img" class="img-fluid rounded-circle" style="width: 80px; height: 80px;">
+                            </div>
+                            <div class="order-name">
+                                <h4 class="mb-0">{{ username }}</h4>
+                            </div>
+                        </div>
+                        <div class="order-his-page mt-3">
+                            <ul class="profile-ul">
+                                <li class="profile-li"><a href="{% url 'user_profile' %}">View Profile</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'email'  %}">Change Email</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'phone number'  %}">Change Phone Number</a></li>
+                                <li class="profile-li"><a href="{% url 'confirmation' 'password' %}">Change Password</a></li>
+                                <li class="profile-li"><a href="{% url 'logout' %}">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="profile-wishlist mt-4">
+                        <div class="card shadow rounded-4 p-4 border-0">
+                            <div class="faq-title text-center">
+                                <div class="register-box">
+                                    <h1>Change Email</h1>
+                                    <p>Enter a new email address</p>
+
+                                    {% if error %}
+                                    <p class="error-message">{{ error }}</p>
+                                    {% endif %}
+                                    {% if success %}
+                                    <p class="success-message">{{ success }}</p>
+                                    {% endif %}
+
+                                    <form method="POST" style="display:flex; flex-direction:column; width:100%;align-items:center;gap:20px;margin-top:20px;">
+                                        {% csrf_token %}
+
+                                        <input type="email" name="email" placeholder="New Email Address" required style="width:50%;">
+                                        {% if error_email %}
+                                        <p class="error-message">{{ error_email }}</p>
+                                        {% endif %}
+
+                                        <button type="submit" class="btn-style1" style="margin-top:20px;">Update Email</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

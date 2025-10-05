@@ -1,0 +1,127 @@
+{% extends 'layout_main.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+<div class="alert alert-{{ message.tags }} position-relative">
+    {{ message }}
+    <span class="close-btn position-absolute top-0 end-0 p-2" onclick="this.parentElement.style.display='none'">
+        &times;
+    </span>
+</div>
+    {% endfor %}
+{% endif %}
+<!-- breadcrumb start -->
+<section class="about-breadcrumb">
+    <div class="about-back section-tb-padding" style="background-image: url({% static '/image/clothing/cloth4.jpg' %})">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div class="about-l">
+                        <ul class="about-link">
+                            <li class="go-home"><a href="">Home</a></li>
+                            <li class="about-p"><span>Your shopping cart</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb end -->
+<!-- cart start -->
+{% if count == 0  %}
+<section class="cart-page section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-9 col-xs-12 col-sm-12 col-md-12 col-lg-8">
+                <div class="cart-area">
+                    <div class="cart-details">
+                        <div class="cart-item">
+                            <span class="cart-head">My cart:</span>
+                            <span class="c-items">{{count}} item</span>
+                        </div>
+
+                    </div>
+                </div>
+               <h2>No Products were added to the Cart</h2>
+
+
+            </div>
+           
+        </div>
+    </div>
+</section>
+{% else %}
+<section class="cart-page section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-9 col-xs-12 col-sm-12 col-md-12 col-lg-8">
+                <div class="cart-area">
+                    <div class="cart-details">
+                        <div class="cart-item">
+                            <span class="cart-head">My cart:</span>
+                            <span class="c-items">{{count}} item</span>
+                        </div>
+
+                    </div>
+                </div>
+                {% for entry in product %}
+                <div class="cart-area">
+                    <div class="cart-details">
+                        <div class="cart-all-pro">
+                            <div class="cart-pro">
+                                <div class="cart-pro-image">
+                                    <a href=""><img src="data:image/jpeg;base64,{{entry.product_image1}}" class="img-fluid" alt="image"></a>
+                                </div>
+                                <div class="pro-details">
+                                    <h4><a href="{% url 'product_detail' entry.product_id %}">{{entry.product_name}}</a></h4>
+                                    <span class="pro-size"><span class="size">Size:</span> {{entry.product_size}}</span>
+                                    <span class="pro-size"><span class="size">Quantity:</span> {{entry.quantity}}</span>
+                                    <span class="pro-size"><span class="size">Colour:</span> {{entry.colour}}</span>
+                                    <span class="pro-shop">{{entry.product_category}}</span>
+                                    {% if entry.product_discount_percentage > 0  %}
+                                    <span class="cart-pro-price">{{entry.product_discount_price}} &#8377; / Piece</span>
+                                    {% else %}
+                                    <span class="cart-pro-price">{{entry.product_price}} &#8377; / Piece</span>
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                            <div class="qty-item">
+                                <a href="{% url 'remove_cart_item' entry.id %}" class="add-wishlist">Remove Product</a>
+
+                            </div>
+                            <div class="all-pro-price">
+
+                                <span>{{entry.product_final_price}} &#8377;</span>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+
+            </div>
+            <div class="col-xl-3 col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                <div class="cart-total">
+                    <!--  <div class="cart-price">
+        <span>Subtotal</span>
+        <span class="total">$78.44 CAD</span>
+    </div>-->
+
+                    <div class="shop-total">
+                        <span>Total</span>
+                        <span class="total-amount">{{price.total_price}} &#8377;</span>
+                    </div>
+                    <a href="{% url 'buy_cart' cart_id %}" class="check-link btn btn-style1">Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+<!-- cart end -->
+{% endblock %}

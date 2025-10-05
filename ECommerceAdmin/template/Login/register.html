@@ -1,0 +1,187 @@
+{% extends 'layout.html' %}
+
+
+
+{% block content %}
+
+<h2>Create Account</h2>
+
+<br>
+
+
+
+<!-- Django Messages -->
+{% if messages %}
+
+  {% for message in messages %}
+
+<div class="alert alert-{{ message.tags }}">{{ message }}</div>
+
+  {% endfor %}
+
+{% endif %}
+
+
+
+<!-- Registration Form -->
+
+<form method="POST" action="{% url 'register' %}">
+
+    {% csrf_token %}
+
+
+
+    <div class="col-xl-12">
+
+        <div class="card height-equal">
+
+            <div class="card-header pb-0">
+
+                <h4 style="margin-bottom:20px">Account Information</h4>
+
+            </div>
+
+            <div class="card-body custom-input">
+
+                <div class="row g-3">
+
+
+
+                    <!-- First Name -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="f_name">First Name</label>
+
+                        <input type="text" class="form-control" name="f_name" id="f_name" value="{{ request.POST.f_name }}" required>
+
+                        {% if errors.f_name %}
+
+                        <p class="error-message">{{ errors.f_name }}</p>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- Last Name -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="l_name">Last Name</label>
+
+                        <input type="text" class="form-control" name="l_name" id="l_name" value="{{ request.POST.l_name }}" required>
+
+                        {% if errors.l_name %}
+
+                        <p class="error-message">{{ errors.l_name }}</p>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- Phone Number -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="ph_no">Phone Number</label>
+
+                        <input type="text" class="form-control" name="ph_no" id="ph_no" value="{{ request.POST.ph_no }}" required>
+
+                        {% if errors.ph_no %}
+
+                        <p class="error-message">{{ errors.ph_no }}</p>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- Email -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="email">Email Address</label>
+
+                        <input type="email" class="form-control" name="email" id="email" value="{{ request.POST.email }}" required>
+
+                        {% if errors.email %}
+
+                        <p class="error-message">{{ errors.email }}</p>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Submit Button -->
+
+    <div class="submit-form" style="margin-top:0;padding-top:0">
+
+        <div class="submit" style="text-align:right; margin-right: 100px">
+
+            <button class="btn btn-primary" type="submit">Create Account</button>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+
+<!-- Already have an account -->
+
+<div class="mt-4" style="text-align: center;">
+
+    <h5>Already have an account?</h5>
+
+    <a href="{% url 'login' %}" class="btn btn-link">Log in</a>
+
+    <p class="text-muted mt-2">
+
+        Your privacy and security are important to us. For more info, read our
+
+        <a href="#" class="text-decoration-underline">privacy policy</a> and
+
+        <a href="#" class="text-decoration-underline">terms & conditions</a>.
+
+    </p>
+
+</div>
+
+
+
+
+
+<style>
+
+    .error-message {
+        color: red;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+</style>
+
+
+
+{% endblock %}

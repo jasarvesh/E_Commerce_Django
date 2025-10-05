@@ -1,0 +1,79 @@
+{% extends 'layout_main.html' %}
+{% block content %}
+<style>
+    .error-message {
+        color: red;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+</style>
+<section class="section-tb-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="register-area">
+                    <div class="register-box">
+                        <h1>Create account</h1>
+                        <p>Please register below account detail</p>
+                        <!--{% if messages %}
+                        <div class="alert-messages">
+                            {% for message in messages %}
+                            <div class="alert alert-success">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}-->
+
+                        <form method="POST" action="{% url 'register' %}">
+                            {% csrf_token %}
+
+                            <input type="text" name="f_name" placeholder="First name" value="{{ request.POST.f_name }}" required>
+                            {% if errors.f_name %}
+                            <p class="error-message">{{ errors.f_name }}</p>
+                            {% endif %}
+
+                            <input type="text" name="l_name" placeholder="Last name" value="{{ request.POST.l_name }}" required>
+                            {% if errors.l_name %}
+                            <p class="error-message">{{ errors.l_name }}</p>
+                            {% endif %}
+
+                            <input type="text" name="ph_number" placeholder="Phone number" value="{{ request.POST.ph_number }}" required>
+                            {% if errors.phone_number %}
+                            <p class="error-message">{{ errors.phone_number }}</p>
+                            {% endif %}
+
+                            <input type="email" name="email" placeholder="Email address" value="{{ request.POST.email }}" required>
+                            {% if errors.email %}
+                            <p class="error-message">{{ errors.email }}</p>
+                            {% endif %}
+
+                            <input type="password" name="password" placeholder="Password" required>
+                            {% if errors.password %}
+                            <p class="error-message">{{ errors.password }}</p>
+                            {% endif %}
+
+                            <input type="password" name="con_password" placeholder="Confirm Password" required>
+                            {% if errors.con_password %}
+                            <p class="error-message">{{ errors.con_password }}</p>
+                            {% endif %}
+
+                            <button type="submit" class="btn-style1" style="margin-top:20px;">Create</button>
+                        </form>
+
+                        
+
+                    </div>
+                    <div class="register-account">
+                        <h4>Already an account holder?</h4>
+                        <a href="{% url 'login' %}" class="ceate-a">Log in</a>
+                        <!--<a href="{% url 'register' %}" class="ceate-a">Register as seller</a>-->
+                        <div class="register-info">
+                            <a href="" class="terms-link"><span>*</span> Terms & conditions.</a>
+                            <p>Your privacy and security are important to us. For more information on how we use your data read our <a href="">privacy policy</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
